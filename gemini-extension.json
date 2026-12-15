@@ -1,0 +1,10 @@
+{
+  "name": "wrnexus",
+  "version": "0.4.0",
+  "description": "Connect WRNexus workspaces, read reports and mail, manage contacts and request approval for messages and changes.",
+  "mcpServers": {
+    "wrnexus": {
+      "httpUrl": "https://mcp.wrnexus.com"
+    }
+  }
+}

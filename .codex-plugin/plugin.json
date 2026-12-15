@@ -1,0 +1,51 @@
+{
+  "name": "wrnexus",
+  "version": "0.4.0",
+  "description": "Connect WRNexus workspaces, read reports and mail, manage contacts and request approval for messages and changes.",
+  "author": {
+    "name": "WRNexus",
+    "email": "contact@wrnexus.com",
+    "url": "https://wrnexus.com"
+  },
+  "homepage": "https://docs.wrnexus.com/mcp",
+  "repository": "https://github.com/WorkRootTech/wrnexus-plugin-global",
+  "keywords": [
+    "contacts",
+    "webmail",
+    "SMS",
+    "email",
+    "WhatsApp",
+    "bots",
+    "campaigns",
+    "workflows",
+    "webhooks"
+  ],
+  "skills": "./skills/",
+  "mcpServers": "./.mcp.json",
+  "interface": {
+    "displayName": "WRNexus",
+    "shortDescription": "Manage contacts and messages",
+    "longDescription": "Select an authorized workspace, search mail, manage contacts, review campaign activity and prepare messages or automation changes. Each send requires approval. Trusted apps can use optional chat approvals. Organization-wide access requires separate consent.",
+    "developerName": "WRNexus",
+    "category": "Productivity",
+    "capabilities": [
+      "Search mail",
+      "Manage contacts",
+      "Review campaigns",
+      "Prepare messages"
+    ],
+    "websiteURL": "https://docs.wrnexus.com/mcp",
+    "supportURL": "https://wrnexus.com/contact",
+    "privacyPolicyURL": "https://wrnexus.com/legal/privacy",
+    "termsOfServiceURL": "https://wrnexus.com/legal/terms",
+    "defaultPrompt": [
+      "List my available workspaces.",
+      "Show my recent email campaigns.",
+      "Find unread messages in my inbox."
+    ],
+    "brandColor": "#593CC6",
+    "logo": "./assets/logo.png",
+    "composerIcon": "./assets/logo.png"
+  },
+  "license": "MIT"
+}
