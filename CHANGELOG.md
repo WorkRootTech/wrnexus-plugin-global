@@ -1,3 +1,8 @@
+# 0.5.0 · Email template management
+
+- Inspect, preview, validate, create, update and duplicate Email drafts using separate content and editing grants.
+- Publishing requires its own permission and confirmation of the saved revision. Template operations never queue delivery.
+
 # 0.4.0 · Contacts and reporting
 
 Create people directly, import CSV or Excel rows and preview revision-checked bulk updates. New reporting tools cover Tasks, Notes, Calendar, Forms, Link, Contacts, messaging, bots, workflows and webhook deliveries. Webhook deletion and field clearing require the WRNexus website.
