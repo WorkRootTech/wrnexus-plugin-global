@@ -312,7 +312,7 @@
   },
   {
     "name": "update_email_template",
-    "description": "Update email template. Use synthetic samples only. No email is sent.",
+    "description": "Update a draft using template.id, version, name, subject, category and body or document. Preserve editor and draftRevision for working copies, including version zero. Reopen after saving. No email is sent.",
     "input": "context_id, template",
     "title": "Update email template",
     "annotations": {
@@ -435,7 +435,7 @@
   },
   {
     "name": "get_email_template",
-    "description": "Get email template. Use synthetic samples only. No email is sent.",
+    "description": "Get current email template including any working copy using template.id. Retain version, editor and draftRevision for updates. No email is sent.",
     "input": "context_id, template",
     "title": "Get email template",
     "annotations": {
@@ -640,8 +640,8 @@
   },
   {
     "name": "list_email_templates",
-    "description": "List the 100 most recently edited active email template names, versions and IDs.",
-    "input": "context_id",
+    "description": "List organization email templates including working drafts. Defaults to active, newest first. Use state draft, published, archived or all. Pages start at 1, up to 100 items.",
+    "input": "context_id, state, category, search, page, limit, sort",
     "title": "List email templates",
     "annotations": {
       "destructiveHint": false,
@@ -656,15 +656,35 @@
     "inputSchema": {
       "additionalProperties": false,
       "properties": {
+        "category": {
+          "type": "string"
+        },
         "context_id": {
-          "maxLength": 128,
-          "minLength": 1,
+          "type": "string"
+        },
+        "limit": {
+          "type": "integer"
+        },
+        "page": {
+          "type": "integer"
+        },
+        "search": {
+          "type": "string"
+        },
+        "sort": {
+          "type": "string"
+        },
+        "state": {
           "type": "string"
         }
       },
       "required": [
         "context_id"
       ],
+      "type": "object"
+    },
+    "outputSchema": {
+      "additionalProperties": true,
       "type": "object"
     }
   },

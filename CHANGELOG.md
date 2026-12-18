@@ -1,3 +1,7 @@
+# 0.5.1 · Template creation
+
+- Separate editable Email drafts from organization-wide approval requests for Email, WhatsApp, SMS and push templates.
+
 # 0.5.0 · Email template management
 
 - Inspect, preview, validate, create, update and duplicate Email drafts using separate content and editing grants.
