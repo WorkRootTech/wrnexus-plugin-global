@@ -271,7 +271,7 @@
   },
   {
     "name": "create_email_template_draft",
-    "description": "Create email template. Use synthetic samples only. No email is sent.",
+    "description": "For a version 0 draft set template.workingDraft=true and supply name, subject, category and editor. Get the revision and update with content. Omit workingDraft for legacy numbered saves. No email is sent.",
     "input": "context_id, template",
     "title": "Create email template draft",
     "annotations": {
@@ -394,7 +394,7 @@
   },
   {
     "name": "publish_email_template",
-    "description": "Publish a saved revision only after explicit confirmation. Supply id, version and confirm_publish=true. No email is sent.",
+    "description": "After review and explicit approval set confirm_publish=true. Supply template.id, version (0 for first publication) and draftRevision for a working copy. Omit draftRevision only for a numbered snapshot. No email is sent.",
     "input": "context_id, template",
     "title": "Publish email template",
     "annotations": {
@@ -412,13 +412,34 @@
       "additionalProperties": false,
       "properties": {
         "confirm_publish": {
+          "description": "Set true only after explicit approval of this exact revision.",
           "type": "boolean"
         },
         "context_id": {
           "type": "string"
         },
         "template": {
-          "additionalProperties": true,
+          "properties": {
+            "draftRevision": {
+              "description": "Required for working copies, including version zero.",
+              "type": "string"
+            },
+            "id": {
+              "type": "string"
+            },
+            "projectId": {
+              "type": "string"
+            },
+            "version": {
+              "maximum": 2147483647,
+              "minimum": 0,
+              "type": "integer"
+            }
+          },
+          "required": [
+            "id",
+            "version"
+          ],
           "type": "object"
         }
       },

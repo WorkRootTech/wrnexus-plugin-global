@@ -1,3 +1,7 @@
+# 0.5.2 · Working draft publication
+
+- Publish an explicitly approved draft revision from version zero or an existing base. Exact retries return the recorded publication. Empty history returns an array.
+
 # 0.5.1 · Template creation
 
 - Separate editable Email drafts from organization-wide approval requests for Email, WhatsApp, SMS and push templates.
