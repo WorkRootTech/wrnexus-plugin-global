@@ -1,6 +1,6 @@
-# 0.6.2 · WhatsApp simulation
+# 0.6.3 · Verified testers
 
-- Inspect test history and simulate approved templates without sending WhatsApp messages. Requires explicit simulation permission.
+- Test API keys send real messages to verified project testers. Remove obsolete simulation tools. Live MCP sends still require approval.
 
 # 0.6.1 · Draft and request revisions
 

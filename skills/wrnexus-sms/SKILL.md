@@ -29,3 +29,5 @@ Use list_sms_template_catalog for stored registrations. Check list_sms_template_
 
 Read list_sms_template_drafts and check the revision before create_sms_template_draft or update_sms_template_draft. Drafts do not register anything. Use withdraw_sms_template_request only for an untouched request. Explain that update_sms_template_request cancels the old request and files a replacement on approval. Use resubmit_sms_template_request only for a rejected request. Review the new Support ID and keep the old history.
 Use sync_sms_templates to compare saved registrations and approved Support records. It reads local records and cannot poll an external operator.
+
+Test API keys send real messages to OTP-verified project testers only. In Project choose Testers below Webhooks, then Add tester. Never request a key or verification code in chat. The organization shares 50 WRNexus-funded deliveries per rolling 24 hours. Do not use a live MCP send to test a project key.

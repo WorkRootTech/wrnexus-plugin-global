@@ -36,6 +36,4 @@ Use batch_validate_whatsapp_templates, batch_create_whatsapp_templates, batch_su
 Use duplicate_whatsapp_template with a new name for an internal draft. Only request_whatsapp_draft_archive and restore_whatsapp_template with explicit approval on the exact internal revision. Find archived drafts using state archived_draft. These actions never delete a Meta template.
 Use request_whatsapp_template_appeal and request_whatsapp_category_review for current guidance only. The customer files the request with Meta. Never report an appeal as submitted by these tools. Archiving needs a separate decision on the Account page.
 
-## Test templates
-
-Use list_whatsapp_simulations with the selected workspace to find eligible senders and templates and inspect masked history. Use simulate_whatsapp_message only with synthetic data and a fresh request UUID per event. Reuse that UUID only for identical retries. This records test history and may send signed events to opted-in test endpoints. Never substitute a live send for an unavailable simulation.
+Test API keys send real messages to OTP-verified project testers only. In Project choose Testers below Webhooks, then Add tester. Never request a key or verification code in chat. The organization shares 50 WRNexus-funded deliveries per rolling 24 hours. Do not use a live MCP send to test a project key.

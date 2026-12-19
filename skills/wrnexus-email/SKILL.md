@@ -31,3 +31,5 @@ Only when the user explicitly asks to withdraw a pending request, call withdraw_
 Use list_email_campaigns for the latest 30 Email campaigns. Keep pending, submitted and delivered counts separate.
 
 For a plain-text template requiring Account approval, use create_email_template with context_id, a unique request_id, name, body, subject, category. Save a plain-text email template with version history. Category is marketing, utility or newsletter. Confirm the organization first. Show the Account approval link and check get_approval_status. Never use approve_send for template changes. Reuse IDs only for identical retries.
+
+Test API keys send real messages to OTP-verified project testers only. In Project choose Testers below Webhooks, then Add tester. Never request a key or verification code in chat. The organization shares 50 WRNexus-funded deliveries per rolling 24 hours. Do not use a live MCP send to test a project key.
