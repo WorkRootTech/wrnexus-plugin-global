@@ -1354,6 +1354,79 @@
     }
   },
   {
+    "name": "request_sms_template_registration",
+    "description": "Request approval to send proposed SMS content to WRNexus Support for DLT registration. Supply ordered synthetic examples. Requires no DLT ID. No delivery or operator approval.",
+    "input": "context_id, request_id, name, body, sender_id, category, description, purpose, examples",
+    "title": "Request approval to request SMS template registration",
+    "annotations": {
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": false,
+      "readOnlyHint": false
+    },
+    "permissions": [
+      "sms.templates.request"
+    ],
+    "approval": true,
+    "inputSchema": {
+      "additionalProperties": false,
+      "properties": {
+        "body": {
+          "type": "string"
+        },
+        "category": {
+          "type": "string"
+        },
+        "context_id": {
+          "type": "string"
+        },
+        "description": {
+          "type": "string"
+        },
+        "examples": {
+          "description": "Ordered synthetic samples. Use an empty array for fixed content.",
+          "items": {
+            "type": "string"
+          },
+          "type": [
+            "null",
+            "array"
+          ]
+        },
+        "name": {
+          "type": "string"
+        },
+        "purpose": {
+          "description": "When this message is triggered.",
+          "type": "string"
+        },
+        "request_id": {
+          "description": "Unique 8-96 character request ID. Reuse only to retry identical content.",
+          "type": "string"
+        },
+        "sender_id": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "context_id",
+        "request_id",
+        "name",
+        "body",
+        "sender_id",
+        "category",
+        "description",
+        "purpose",
+        "examples"
+      ],
+      "type": "object"
+    },
+    "outputSchema": {
+      "additionalProperties": true,
+      "type": "object"
+    }
+  },
+  {
     "name": "create_sms_template",
     "description": "Request Account approval to create an organization-wide template. Register existing DLT text with an active sender. Use {#var#} placeholders and promotional, service_explicit, service_implicit or transactional category. Does not verify DLT. Never sends messages.",
     "input": "context_id, request_id, name, body, sender_id, dlt_template_id, category",
@@ -1465,8 +1538,8 @@
   },
   {
     "name": "create_whatsapp_template",
-    "description": "Request Account approval to create an organization-wide template. Save an editable WhatsApp draft only. Use lowercase snake_case, language like en_US, UTILITY or MARKETING and examples in {{1}} order. No Meta submission. Never sends messages.",
-    "input": "context_id, request_id, name, body, language, category",
+    "description": "Request Account approval to create an organization-wide template. Save an editable WhatsApp draft only. Use lowercase snake_case, language like en_US, UTILITY or MARKETING with examples in {{1}} order, or AUTHENTICATION with no body or examples for predefined OTP. Approval alone saves a draft. A separate explicit decision can submit to Meta. Never sends messages.",
+    "input": "context_id, request_id, name, language, category",
     "title": "Request approval to create WhatsApp template",
     "annotations": {
       "destructiveHint": false,
@@ -1481,6 +1554,42 @@
     "inputSchema": {
       "additionalProperties": false,
       "properties": {
+        "authentication": {
+          "additionalProperties": false,
+          "properties": {
+            "add_security_recommendation": {
+              "type": [
+                "null",
+                "boolean"
+              ]
+            },
+            "code_expiration_minutes": {
+              "type": "integer"
+            },
+            "message_send_ttl_seconds": {
+              "type": "integer"
+            },
+            "otp_type": {
+              "type": "string"
+            },
+            "package_name": {
+              "type": "string"
+            },
+            "signature_hash": {
+              "type": "string"
+            },
+            "zero_tap_terms_accepted": {
+              "type": "boolean"
+            }
+          },
+          "required": [
+            "otp_type"
+          ],
+          "type": [
+            "null",
+            "object"
+          ]
+        },
         "body": {
           "type": "string"
         },
@@ -1507,7 +1616,6 @@
           "type": "string"
         },
         "request_id": {
-          "description": "Unique 8-96 character request ID. Reuse only to retry identical content.",
           "type": "string"
         }
       },
@@ -1515,7 +1623,6 @@
         "context_id",
         "request_id",
         "name",
-        "body",
         "language",
         "category"
       ],
@@ -2839,6 +2946,2077 @@
         "sender_id",
         "request_id",
         "template_id"
+      ],
+      "type": "object"
+    },
+    "outputSchema": {
+      "additionalProperties": true,
+      "type": "object"
+    }
+  },
+  {
+    "name": "list_template_approvals",
+    "description": "List template review history for the selected workspace and this connection. Filter by operation or approval_id. Newest first, 50 per page.",
+    "input": "context_id, page",
+    "title": "List template approvals",
+    "annotations": {
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": false,
+      "readOnlyHint": true
+    },
+    "permissions": [
+      "workspace.read"
+    ],
+    "approval": false,
+    "inputSchema": {
+      "additionalProperties": false,
+      "properties": {
+        "approval_id": {
+          "type": "string"
+        },
+        "context_id": {
+          "type": "string"
+        },
+        "operation": {
+          "type": "string"
+        },
+        "page": {
+          "type": "integer"
+        }
+      },
+      "required": [
+        "context_id"
+      ],
+      "type": "object"
+    },
+    "outputSchema": {
+      "additionalProperties": true,
+      "type": "object"
+    }
+  },
+  {
+    "name": "renew_template_approval",
+    "description": "Request a fresh review of a retained expired template proposal. Never approves or extends the original. Recheck the exact content before deciding.",
+    "input": "context_id, approval_id",
+    "title": "Renew template approval",
+    "annotations": {
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": false,
+      "readOnlyHint": false
+    },
+    "permissions": [
+      "workspace.read"
+    ],
+    "approval": false,
+    "inputSchema": {
+      "additionalProperties": false,
+      "properties": {
+        "approval_id": {
+          "type": "string"
+        },
+        "context_id": {
+          "type": "string"
+        },
+        "operation": {
+          "type": "string"
+        },
+        "page": {
+          "type": "integer"
+        }
+      },
+      "required": [
+        "context_id"
+      ],
+      "type": "object"
+    },
+    "outputSchema": {
+      "additionalProperties": true,
+      "type": "object"
+    }
+  },
+  {
+    "name": "validate_whatsapp_template",
+    "description": "Check a proposed template with synthetic examples. For predefined AUTHENTICATION omit body and examples.",
+    "input": "context_id, name, language, category",
+    "title": "Validate WhatsApp template",
+    "annotations": {
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": false,
+      "readOnlyHint": true
+    },
+    "permissions": [
+      "whatsapp.templates.read"
+    ],
+    "approval": false,
+    "inputSchema": {
+      "additionalProperties": false,
+      "properties": {
+        "authentication": {
+          "additionalProperties": false,
+          "properties": {
+            "add_security_recommendation": {
+              "type": [
+                "null",
+                "boolean"
+              ]
+            },
+            "code_expiration_minutes": {
+              "type": "integer"
+            },
+            "message_send_ttl_seconds": {
+              "type": "integer"
+            },
+            "otp_type": {
+              "type": "string"
+            },
+            "package_name": {
+              "type": "string"
+            },
+            "signature_hash": {
+              "type": "string"
+            },
+            "zero_tap_terms_accepted": {
+              "type": "boolean"
+            }
+          },
+          "required": [
+            "otp_type"
+          ],
+          "type": [
+            "null",
+            "object"
+          ]
+        },
+        "body": {
+          "type": "string"
+        },
+        "category": {
+          "type": "string"
+        },
+        "context_id": {
+          "type": "string"
+        },
+        "examples": {
+          "items": {
+            "type": "string"
+          },
+          "type": [
+            "null",
+            "array"
+          ]
+        },
+        "language": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        },
+        "sender_id": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "context_id",
+        "category"
+      ],
+      "type": "object"
+    },
+    "outputSchema": {
+      "additionalProperties": true,
+      "type": "object"
+    }
+  },
+  {
+    "name": "preview_whatsapp_template",
+    "description": "Preview ordered WhatsApp values locally using synthetic examples. No provider request.",
+    "input": "context_id, name, language, category",
+    "title": "Preview WhatsApp template",
+    "annotations": {
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": false,
+      "readOnlyHint": true
+    },
+    "permissions": [
+      "whatsapp.templates.read"
+    ],
+    "approval": false,
+    "inputSchema": {
+      "additionalProperties": false,
+      "properties": {
+        "authentication": {
+          "additionalProperties": false,
+          "properties": {
+            "add_security_recommendation": {
+              "type": [
+                "null",
+                "boolean"
+              ]
+            },
+            "code_expiration_minutes": {
+              "type": "integer"
+            },
+            "message_send_ttl_seconds": {
+              "type": "integer"
+            },
+            "otp_type": {
+              "type": "string"
+            },
+            "package_name": {
+              "type": "string"
+            },
+            "signature_hash": {
+              "type": "string"
+            },
+            "zero_tap_terms_accepted": {
+              "type": "boolean"
+            }
+          },
+          "required": [
+            "otp_type"
+          ],
+          "type": [
+            "null",
+            "object"
+          ]
+        },
+        "body": {
+          "type": "string"
+        },
+        "category": {
+          "type": "string"
+        },
+        "context_id": {
+          "type": "string"
+        },
+        "examples": {
+          "items": {
+            "type": "string"
+          },
+          "type": [
+            "null",
+            "array"
+          ]
+        },
+        "language": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        },
+        "sender_id": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "context_id",
+        "category"
+      ],
+      "type": "object"
+    },
+    "outputSchema": {
+      "additionalProperties": true,
+      "type": "object"
+    }
+  },
+  {
+    "name": "validate_sms_template",
+    "description": "Check DLT placeholders, synthetic values and sender eligibility.",
+    "input": "context_id, body, category, sender_id, examples",
+    "title": "Validate SMS template",
+    "annotations": {
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": false,
+      "readOnlyHint": true
+    },
+    "permissions": [
+      "sms.templates.read"
+    ],
+    "approval": false,
+    "inputSchema": {
+      "additionalProperties": false,
+      "properties": {
+        "authentication": {
+          "additionalProperties": false,
+          "properties": {
+            "add_security_recommendation": {
+              "type": [
+                "null",
+                "boolean"
+              ]
+            },
+            "code_expiration_minutes": {
+              "type": "integer"
+            },
+            "message_send_ttl_seconds": {
+              "type": "integer"
+            },
+            "otp_type": {
+              "type": "string"
+            },
+            "package_name": {
+              "type": "string"
+            },
+            "signature_hash": {
+              "type": "string"
+            },
+            "zero_tap_terms_accepted": {
+              "type": "boolean"
+            }
+          },
+          "required": [
+            "otp_type"
+          ],
+          "type": [
+            "null",
+            "object"
+          ]
+        },
+        "body": {
+          "type": "string"
+        },
+        "category": {
+          "type": "string"
+        },
+        "context_id": {
+          "type": "string"
+        },
+        "examples": {
+          "items": {
+            "type": "string"
+          },
+          "type": [
+            "null",
+            "array"
+          ]
+        },
+        "language": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        },
+        "sender_id": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "context_id",
+        "category"
+      ],
+      "type": "object"
+    },
+    "outputSchema": {
+      "additionalProperties": true,
+      "type": "object"
+    }
+  },
+  {
+    "name": "preview_sms_template",
+    "description": "Render typed SMS placeholders with synthetic values and estimate segments.",
+    "input": "context_id, body, category, sender_id, examples",
+    "title": "Preview SMS template",
+    "annotations": {
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": false,
+      "readOnlyHint": true
+    },
+    "permissions": [
+      "sms.templates.read"
+    ],
+    "approval": false,
+    "inputSchema": {
+      "additionalProperties": false,
+      "properties": {
+        "authentication": {
+          "additionalProperties": false,
+          "properties": {
+            "add_security_recommendation": {
+              "type": [
+                "null",
+                "boolean"
+              ]
+            },
+            "code_expiration_minutes": {
+              "type": "integer"
+            },
+            "message_send_ttl_seconds": {
+              "type": "integer"
+            },
+            "otp_type": {
+              "type": "string"
+            },
+            "package_name": {
+              "type": "string"
+            },
+            "signature_hash": {
+              "type": "string"
+            },
+            "zero_tap_terms_accepted": {
+              "type": "boolean"
+            }
+          },
+          "required": [
+            "otp_type"
+          ],
+          "type": [
+            "null",
+            "object"
+          ]
+        },
+        "body": {
+          "type": "string"
+        },
+        "category": {
+          "type": "string"
+        },
+        "context_id": {
+          "type": "string"
+        },
+        "examples": {
+          "items": {
+            "type": "string"
+          },
+          "type": [
+            "null",
+            "array"
+          ]
+        },
+        "language": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        },
+        "sender_id": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "context_id",
+        "category"
+      ],
+      "type": "object"
+    },
+    "outputSchema": {
+      "additionalProperties": true,
+      "type": "object"
+    }
+  },
+  {
+    "name": "update_whatsapp_template",
+    "description": "Request a replacement for one exact text or authentication draft revision. Never publishes or sends.",
+    "input": "context_id, request_id, template_id, draft_revision, name, category, language",
+    "title": "Request approval to update WhatsApp template",
+    "annotations": {
+      "destructiveHint": true,
+      "idempotentHint": true,
+      "openWorldHint": false,
+      "readOnlyHint": false
+    },
+    "permissions": [
+      "whatsapp.templates.write",
+      "whatsapp.templates.read"
+    ],
+    "approval": true,
+    "inputSchema": {
+      "additionalProperties": false,
+      "properties": {
+        "authentication": {
+          "additionalProperties": false,
+          "properties": {
+            "add_security_recommendation": {
+              "type": [
+                "null",
+                "boolean"
+              ]
+            },
+            "code_expiration_minutes": {
+              "type": "integer"
+            },
+            "message_send_ttl_seconds": {
+              "type": "integer"
+            },
+            "otp_type": {
+              "type": "string"
+            },
+            "package_name": {
+              "type": "string"
+            },
+            "signature_hash": {
+              "type": "string"
+            },
+            "zero_tap_terms_accepted": {
+              "type": "boolean"
+            }
+          },
+          "required": [
+            "otp_type"
+          ],
+          "type": [
+            "null",
+            "object"
+          ]
+        },
+        "body": {
+          "type": "string"
+        },
+        "category": {
+          "type": "string"
+        },
+        "context_id": {
+          "type": "string"
+        },
+        "draft_revision": {
+          "maximum": 2147483647,
+          "minimum": -2147483648,
+          "type": "integer"
+        },
+        "examples": {
+          "description": "One synthetic example per numbered placeholder in order.",
+          "items": {
+            "type": "string"
+          },
+          "type": [
+            "null",
+            "array"
+          ]
+        },
+        "language": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        },
+        "request_id": {
+          "type": "string"
+        },
+        "template_id": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "context_id",
+        "request_id",
+        "name",
+        "language",
+        "category",
+        "template_id",
+        "draft_revision"
+      ],
+      "type": "object"
+    },
+    "outputSchema": {
+      "additionalProperties": true,
+      "type": "object"
+    }
+  },
+  {
+    "name": "create_whatsapp_template_draft",
+    "description": "Request approval for an internal WhatsApp draft. No submission. AUTHENTICATION uses predefined OTP components without body or examples.",
+    "input": "context_id, request_id, name, category, language",
+    "title": "Request approval to create WhatsApp template draft",
+    "annotations": {
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": false,
+      "readOnlyHint": false
+    },
+    "permissions": [
+      "whatsapp.templates.write"
+    ],
+    "approval": true,
+    "inputSchema": {
+      "additionalProperties": false,
+      "properties": {
+        "authentication": {
+          "additionalProperties": false,
+          "properties": {
+            "add_security_recommendation": {
+              "type": [
+                "null",
+                "boolean"
+              ]
+            },
+            "code_expiration_minutes": {
+              "type": "integer"
+            },
+            "message_send_ttl_seconds": {
+              "type": "integer"
+            },
+            "otp_type": {
+              "type": "string"
+            },
+            "package_name": {
+              "type": "string"
+            },
+            "signature_hash": {
+              "type": "string"
+            },
+            "zero_tap_terms_accepted": {
+              "type": "boolean"
+            }
+          },
+          "required": [
+            "otp_type"
+          ],
+          "type": [
+            "null",
+            "object"
+          ]
+        },
+        "body": {
+          "type": "string"
+        },
+        "category": {
+          "type": "string"
+        },
+        "context_id": {
+          "type": "string"
+        },
+        "examples": {
+          "description": "One synthetic example per numbered placeholder in order.",
+          "items": {
+            "type": "string"
+          },
+          "type": [
+            "null",
+            "array"
+          ]
+        },
+        "language": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        },
+        "request_id": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "context_id",
+        "request_id",
+        "name",
+        "language",
+        "category"
+      ],
+      "type": "object"
+    },
+    "outputSchema": {
+      "additionalProperties": true,
+      "type": "object"
+    }
+  },
+  {
+    "name": "refresh_whatsapp_template_status",
+    "description": "Refresh provider status for all templates of one sender.",
+    "input": "context_id, sender_id",
+    "title": "Refresh WhatsApp template status",
+    "annotations": {
+      "destructiveHint": true,
+      "idempotentHint": true,
+      "openWorldHint": true,
+      "readOnlyHint": false
+    },
+    "permissions": [
+      "whatsapp.templates.sync"
+    ],
+    "approval": false,
+    "inputSchema": {
+      "additionalProperties": false,
+      "properties": {
+        "audience_id": {
+          "type": "string"
+        },
+        "context_id": {
+          "type": "string"
+        },
+        "sender_id": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "context_id",
+        "sender_id"
+      ],
+      "type": "object"
+    },
+    "outputSchema": {
+      "additionalProperties": true,
+      "type": "object"
+    }
+  },
+  {
+    "name": "batch_refresh_whatsapp_template_status",
+    "description": "Refresh up to 20 distinct senders.",
+    "input": "items",
+    "title": "Batch refresh WhatsApp template status",
+    "annotations": {
+      "destructiveHint": true,
+      "idempotentHint": true,
+      "openWorldHint": true,
+      "readOnlyHint": false
+    },
+    "permissions": [
+      "whatsapp.templates.sync"
+    ],
+    "approval": false,
+    "inputSchema": {
+      "additionalProperties": false,
+      "properties": {
+        "items": {
+          "items": {
+            "additionalProperties": false,
+            "properties": {
+              "audience_id": {
+                "type": "string"
+              },
+              "context_id": {
+                "type": "string"
+              },
+              "sender_id": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "context_id",
+              "sender_id"
+            ],
+            "type": "object"
+          },
+          "type": [
+            "null",
+            "array"
+          ]
+        }
+      },
+      "required": [
+        "items"
+      ],
+      "type": "object"
+    },
+    "outputSchema": {
+      "additionalProperties": true,
+      "type": "object"
+    }
+  },
+  {
+    "name": "batch_create_whatsapp_templates",
+    "description": "Request individual draft approvals for up to 20 templates. No submission.",
+    "input": "items",
+    "title": "Request approval to batch create WhatsApp templates",
+    "annotations": {
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": false,
+      "readOnlyHint": false
+    },
+    "permissions": [
+      "whatsapp.templates.write"
+    ],
+    "approval": true,
+    "inputSchema": {
+      "additionalProperties": false,
+      "properties": {
+        "items": {
+          "items": {
+            "additionalProperties": false,
+            "properties": {
+              "authentication": {
+                "additionalProperties": false,
+                "properties": {
+                  "add_security_recommendation": {
+                    "type": [
+                      "null",
+                      "boolean"
+                    ]
+                  },
+                  "code_expiration_minutes": {
+                    "type": "integer"
+                  },
+                  "message_send_ttl_seconds": {
+                    "type": "integer"
+                  },
+                  "otp_type": {
+                    "type": "string"
+                  },
+                  "package_name": {
+                    "type": "string"
+                  },
+                  "signature_hash": {
+                    "type": "string"
+                  },
+                  "zero_tap_terms_accepted": {
+                    "type": "boolean"
+                  }
+                },
+                "required": [
+                  "otp_type"
+                ],
+                "type": [
+                  "null",
+                  "object"
+                ]
+              },
+              "body": {
+                "type": "string"
+              },
+              "category": {
+                "type": "string"
+              },
+              "context_id": {
+                "type": "string"
+              },
+              "examples": {
+                "description": "One synthetic example per numbered placeholder in order.",
+                "items": {
+                  "type": "string"
+                },
+                "type": [
+                  "null",
+                  "array"
+                ]
+              },
+              "language": {
+                "type": "string"
+              },
+              "name": {
+                "type": "string"
+              },
+              "request_id": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "context_id",
+              "request_id",
+              "name",
+              "language",
+              "category"
+            ],
+            "type": "object"
+          },
+          "type": [
+            "null",
+            "array"
+          ]
+        }
+      },
+      "required": [
+        "items"
+      ],
+      "type": "object"
+    },
+    "outputSchema": {
+      "additionalProperties": true,
+      "type": "object"
+    }
+  },
+  {
+    "name": "batch_submit_whatsapp_templates",
+    "description": "Request individual approvals for up to 20 explicitly confirmed draft revisions. No delivery.",
+    "input": "items",
+    "title": "Request approval to batch submit WhatsApp templates",
+    "annotations": {
+      "destructiveHint": true,
+      "idempotentHint": true,
+      "openWorldHint": true,
+      "readOnlyHint": false
+    },
+    "permissions": [
+      "whatsapp.templates.submit",
+      "whatsapp.templates.read"
+    ],
+    "approval": true,
+    "inputSchema": {
+      "additionalProperties": false,
+      "properties": {
+        "items": {
+          "items": {
+            "additionalProperties": false,
+            "properties": {
+              "confirm_submit": {
+                "type": "boolean"
+              },
+              "context_id": {
+                "type": "string"
+              },
+              "draft_revision": {
+                "maximum": 2147483647,
+                "minimum": -2147483648,
+                "type": "integer"
+              },
+              "language": {
+                "type": "string"
+              },
+              "request_id": {
+                "type": "string"
+              },
+              "sender_id": {
+                "type": "string"
+              },
+              "template_id": {
+                "type": "string"
+              },
+              "waba_id": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "template_id",
+              "draft_revision",
+              "sender_id",
+              "waba_id",
+              "language",
+              "context_id",
+              "request_id",
+              "confirm_submit"
+            ],
+            "type": "object"
+          },
+          "type": [
+            "null",
+            "array"
+          ]
+        }
+      },
+      "required": [
+        "items"
+      ],
+      "type": "object"
+    },
+    "outputSchema": {
+      "additionalProperties": true,
+      "type": "object"
+    }
+  },
+  {
+    "name": "batch_validate_whatsapp_templates",
+    "description": "Validate up to 20 templates without saving.",
+    "input": "items",
+    "title": "Batch validate WhatsApp templates",
+    "annotations": {
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": false,
+      "readOnlyHint": true
+    },
+    "permissions": [
+      "whatsapp.templates.read"
+    ],
+    "approval": false,
+    "inputSchema": {
+      "additionalProperties": false,
+      "properties": {
+        "items": {
+          "items": {
+            "additionalProperties": false,
+            "properties": {
+              "authentication": {
+                "additionalProperties": false,
+                "properties": {
+                  "add_security_recommendation": {
+                    "type": [
+                      "null",
+                      "boolean"
+                    ]
+                  },
+                  "code_expiration_minutes": {
+                    "type": "integer"
+                  },
+                  "message_send_ttl_seconds": {
+                    "type": "integer"
+                  },
+                  "otp_type": {
+                    "type": "string"
+                  },
+                  "package_name": {
+                    "type": "string"
+                  },
+                  "signature_hash": {
+                    "type": "string"
+                  },
+                  "zero_tap_terms_accepted": {
+                    "type": "boolean"
+                  }
+                },
+                "required": [
+                  "otp_type"
+                ],
+                "type": [
+                  "null",
+                  "object"
+                ]
+              },
+              "body": {
+                "type": "string"
+              },
+              "category": {
+                "type": "string"
+              },
+              "context_id": {
+                "type": "string"
+              },
+              "examples": {
+                "items": {
+                  "type": "string"
+                },
+                "type": [
+                  "null",
+                  "array"
+                ]
+              },
+              "language": {
+                "type": "string"
+              },
+              "name": {
+                "type": "string"
+              },
+              "sender_id": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "context_id",
+              "category"
+            ],
+            "type": "object"
+          },
+          "type": [
+            "null",
+            "array"
+          ]
+        }
+      },
+      "required": [
+        "items"
+      ],
+      "type": "object"
+    },
+    "outputSchema": {
+      "additionalProperties": true,
+      "type": "object"
+    }
+  },
+  {
+    "name": "request_whatsapp_draft_archive",
+    "description": "Request website-only approval to archive an internal WhatsApp draft at its exact revision. No provider change or delivery.",
+    "input": "context_id, request_id, template_id, draft_revision",
+    "title": "Request approval to request WhatsApp draft archive",
+    "annotations": {
+      "destructiveHint": true,
+      "idempotentHint": true,
+      "openWorldHint": false,
+      "readOnlyHint": false
+    },
+    "permissions": [
+      "whatsapp.templates.read",
+      "whatsapp.templates.archive"
+    ],
+    "approval": true,
+    "inputSchema": {
+      "additionalProperties": false,
+      "properties": {
+        "context_id": {
+          "type": "string"
+        },
+        "draft_revision": {
+          "type": "integer"
+        },
+        "name": {
+          "type": "string"
+        },
+        "request_id": {
+          "type": "string"
+        },
+        "template_id": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "context_id",
+        "request_id",
+        "template_id",
+        "draft_revision"
+      ],
+      "type": "object"
+    },
+    "outputSchema": {
+      "additionalProperties": true,
+      "type": "object"
+    }
+  },
+  {
+    "name": "restore_whatsapp_template",
+    "description": "Request approval to restore an internal WhatsApp draft at its exact revision. No provider change or delivery.",
+    "input": "context_id, request_id, template_id, draft_revision",
+    "title": "Request approval to restore WhatsApp template",
+    "annotations": {
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": false,
+      "readOnlyHint": false
+    },
+    "permissions": [
+      "whatsapp.templates.read",
+      "whatsapp.templates.archive"
+    ],
+    "approval": true,
+    "inputSchema": {
+      "additionalProperties": false,
+      "properties": {
+        "context_id": {
+          "type": "string"
+        },
+        "draft_revision": {
+          "type": "integer"
+        },
+        "name": {
+          "type": "string"
+        },
+        "request_id": {
+          "type": "string"
+        },
+        "template_id": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "context_id",
+        "request_id",
+        "template_id",
+        "draft_revision"
+      ],
+      "type": "object"
+    },
+    "outputSchema": {
+      "additionalProperties": true,
+      "type": "object"
+    }
+  },
+  {
+    "name": "duplicate_whatsapp_template",
+    "description": "Request approval to duplicate an internal WhatsApp draft at its exact revision. No provider change or delivery.",
+    "input": "context_id, request_id, template_id, draft_revision, name",
+    "title": "Request approval to duplicate WhatsApp template",
+    "annotations": {
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": false,
+      "readOnlyHint": false
+    },
+    "permissions": [
+      "whatsapp.templates.read",
+      "whatsapp.templates.write"
+    ],
+    "approval": true,
+    "inputSchema": {
+      "additionalProperties": false,
+      "properties": {
+        "context_id": {
+          "type": "string"
+        },
+        "draft_revision": {
+          "type": "integer"
+        },
+        "name": {
+          "type": "string"
+        },
+        "request_id": {
+          "type": "string"
+        },
+        "template_id": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "context_id",
+        "request_id",
+        "template_id",
+        "draft_revision"
+      ],
+      "type": "object"
+    },
+    "outputSchema": {
+      "additionalProperties": true,
+      "type": "object"
+    }
+  },
+  {
+    "name": "resubmit_whatsapp_template",
+    "description": "Request Account review to edit the original rejected text template in place. Supply the exact revision from rejection details and confirm_submit. No replacement or delivery.",
+    "input": "context_id, request_id, template_id, revision, body, category, confirm_submit",
+    "title": "Request approval to resubmit WhatsApp template",
+    "annotations": {
+      "destructiveHint": true,
+      "idempotentHint": true,
+      "openWorldHint": true,
+      "readOnlyHint": false
+    },
+    "permissions": [
+      "whatsapp.templates.read",
+      "whatsapp.templates.write",
+      "whatsapp.templates.submit"
+    ],
+    "approval": true,
+    "inputSchema": {
+      "additionalProperties": false,
+      "properties": {
+        "body": {
+          "type": "string"
+        },
+        "category": {
+          "type": "string"
+        },
+        "confirm_submit": {
+          "type": "boolean"
+        },
+        "context_id": {
+          "type": "string"
+        },
+        "examples": {
+          "items": {
+            "type": "string"
+          },
+          "type": [
+            "null",
+            "array"
+          ]
+        },
+        "request_id": {
+          "type": "string"
+        },
+        "revision": {
+          "type": "string"
+        },
+        "template_id": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "context_id",
+        "request_id",
+        "template_id",
+        "revision",
+        "category",
+        "body",
+        "confirm_submit"
+      ],
+      "type": "object"
+    },
+    "outputSchema": {
+      "additionalProperties": true,
+      "type": "object"
+    }
+  },
+  {
+    "name": "submit_whatsapp_template",
+    "description": "Request a separate Account approval for the exact saved WhatsApp revision and destination. Requires confirm_submit after explicit review. Never sends a message.",
+    "input": "context_id, request_id, template_id, draft_revision, sender_id, waba_id, language, confirm_submit",
+    "title": "Request approval to submit WhatsApp template",
+    "annotations": {
+      "destructiveHint": true,
+      "idempotentHint": true,
+      "openWorldHint": true,
+      "readOnlyHint": false
+    },
+    "permissions": [
+      "whatsapp.templates.submit",
+      "whatsapp.templates.read"
+    ],
+    "approval": true,
+    "inputSchema": {
+      "additionalProperties": false,
+      "properties": {
+        "confirm_submit": {
+          "type": "boolean"
+        },
+        "context_id": {
+          "type": "string"
+        },
+        "draft_revision": {
+          "maximum": 2147483647,
+          "minimum": -2147483648,
+          "type": "integer"
+        },
+        "language": {
+          "type": "string"
+        },
+        "request_id": {
+          "type": "string"
+        },
+        "sender_id": {
+          "type": "string"
+        },
+        "template_id": {
+          "type": "string"
+        },
+        "waba_id": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "template_id",
+        "draft_revision",
+        "sender_id",
+        "waba_id",
+        "language",
+        "context_id",
+        "request_id",
+        "confirm_submit"
+      ],
+      "type": "object"
+    },
+    "outputSchema": {
+      "additionalProperties": true,
+      "type": "object"
+    }
+  },
+  {
+    "name": "sync_whatsapp_templates",
+    "description": "Refresh template status from Meta for a connected sender. No submission or delivery.",
+    "input": "context_id, sender_id",
+    "title": "Sync WhatsApp templates",
+    "annotations": {
+      "destructiveHint": true,
+      "idempotentHint": true,
+      "openWorldHint": true,
+      "readOnlyHint": false
+    },
+    "permissions": [
+      "whatsapp.templates.sync"
+    ],
+    "approval": false,
+    "inputSchema": {
+      "additionalProperties": false,
+      "properties": {
+        "audience_id": {
+          "type": "string"
+        },
+        "context_id": {
+          "type": "string"
+        },
+        "sender_id": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "context_id",
+        "sender_id"
+      ],
+      "type": "object"
+    },
+    "outputSchema": {
+      "additionalProperties": true,
+      "type": "object"
+    }
+  },
+  {
+    "name": "list_whatsapp_template_catalog",
+    "description": "List stored WhatsApp templates and AI drafts independently of funding. Filter by sender_id, category, state, language and search. Drafts are organization-wide. Use state archived_draft for the internal archive. Delivery eligibility is for text options only.",
+    "input": "context_id, page, limit",
+    "title": "List WhatsApp template catalog",
+    "annotations": {
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": false,
+      "readOnlyHint": true
+    },
+    "permissions": [
+      "whatsapp.templates.read"
+    ],
+    "approval": false,
+    "inputSchema": {
+      "additionalProperties": false,
+      "properties": {
+        "category": {
+          "type": "string"
+        },
+        "context_id": {
+          "type": "string"
+        },
+        "id": {
+          "type": "string"
+        },
+        "language": {
+          "type": "string"
+        },
+        "limit": {
+          "type": "integer"
+        },
+        "page": {
+          "type": "integer"
+        },
+        "search": {
+          "type": "string"
+        },
+        "sender_id": {
+          "type": "string"
+        },
+        "sort": {
+          "type": "string"
+        },
+        "state": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "context_id"
+      ],
+      "type": "object"
+    },
+    "outputSchema": {
+      "additionalProperties": true,
+      "type": "object"
+    }
+  },
+  {
+    "name": "get_whatsapp_template",
+    "description": "Read one organization template or draft by id.",
+    "input": "context_id, id",
+    "title": "Get WhatsApp template",
+    "annotations": {
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": false,
+      "readOnlyHint": true
+    },
+    "permissions": [
+      "whatsapp.templates.read"
+    ],
+    "approval": false,
+    "inputSchema": {
+      "additionalProperties": false,
+      "properties": {
+        "category": {
+          "type": "string"
+        },
+        "context_id": {
+          "type": "string"
+        },
+        "id": {
+          "type": "string"
+        },
+        "language": {
+          "type": "string"
+        },
+        "limit": {
+          "type": "integer"
+        },
+        "page": {
+          "type": "integer"
+        },
+        "search": {
+          "type": "string"
+        },
+        "sender_id": {
+          "type": "string"
+        },
+        "sort": {
+          "type": "string"
+        },
+        "state": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "context_id"
+      ],
+      "type": "object"
+    },
+    "outputSchema": {
+      "additionalProperties": true,
+      "type": "object"
+    }
+  },
+  {
+    "name": "get_whatsapp_template_status",
+    "description": "Read stored provider status by id. Internal approval does not guarantee Meta approval.",
+    "input": "context_id, id",
+    "title": "Get WhatsApp template status",
+    "annotations": {
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": false,
+      "readOnlyHint": true
+    },
+    "permissions": [
+      "whatsapp.templates.read"
+    ],
+    "approval": false,
+    "inputSchema": {
+      "additionalProperties": false,
+      "properties": {
+        "category": {
+          "type": "string"
+        },
+        "context_id": {
+          "type": "string"
+        },
+        "id": {
+          "type": "string"
+        },
+        "language": {
+          "type": "string"
+        },
+        "limit": {
+          "type": "integer"
+        },
+        "page": {
+          "type": "integer"
+        },
+        "search": {
+          "type": "string"
+        },
+        "sender_id": {
+          "type": "string"
+        },
+        "sort": {
+          "type": "string"
+        },
+        "state": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "context_id"
+      ],
+      "type": "object"
+    },
+    "outputSchema": {
+      "additionalProperties": true,
+      "type": "object"
+    }
+  },
+  {
+    "name": "get_whatsapp_template_variables",
+    "description": "Inspect ordered provider placeholders by id.",
+    "input": "context_id, id",
+    "title": "Get WhatsApp template variables",
+    "annotations": {
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": false,
+      "readOnlyHint": true
+    },
+    "permissions": [
+      "whatsapp.templates.read"
+    ],
+    "approval": false,
+    "inputSchema": {
+      "additionalProperties": false,
+      "properties": {
+        "category": {
+          "type": "string"
+        },
+        "context_id": {
+          "type": "string"
+        },
+        "id": {
+          "type": "string"
+        },
+        "language": {
+          "type": "string"
+        },
+        "limit": {
+          "type": "integer"
+        },
+        "page": {
+          "type": "integer"
+        },
+        "search": {
+          "type": "string"
+        },
+        "sender_id": {
+          "type": "string"
+        },
+        "sort": {
+          "type": "string"
+        },
+        "state": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "context_id"
+      ],
+      "type": "object"
+    },
+    "outputSchema": {
+      "additionalProperties": true,
+      "type": "object"
+    }
+  },
+  {
+    "name": "list_whatsapp_template_rejections",
+    "description": "List rejected WhatsApp templates.",
+    "input": "context_id, page, limit",
+    "title": "List WhatsApp template rejections",
+    "annotations": {
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": false,
+      "readOnlyHint": true
+    },
+    "permissions": [
+      "whatsapp.templates.read"
+    ],
+    "approval": false,
+    "inputSchema": {
+      "additionalProperties": false,
+      "properties": {
+        "category": {
+          "type": "string"
+        },
+        "context_id": {
+          "type": "string"
+        },
+        "id": {
+          "type": "string"
+        },
+        "language": {
+          "type": "string"
+        },
+        "limit": {
+          "type": "integer"
+        },
+        "page": {
+          "type": "integer"
+        },
+        "search": {
+          "type": "string"
+        },
+        "sender_id": {
+          "type": "string"
+        },
+        "sort": {
+          "type": "string"
+        },
+        "state": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "context_id"
+      ],
+      "type": "object"
+    },
+    "outputSchema": {
+      "additionalProperties": true,
+      "type": "object"
+    }
+  },
+  {
+    "name": "list_sms_senders",
+    "description": "List SMS sender headers and eligibility categories.",
+    "input": "context_id, page, limit",
+    "title": "List SMS senders",
+    "annotations": {
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": false,
+      "readOnlyHint": true
+    },
+    "permissions": [
+      "sms.templates.read"
+    ],
+    "approval": false,
+    "inputSchema": {
+      "additionalProperties": false,
+      "properties": {
+        "category": {
+          "type": "string"
+        },
+        "context_id": {
+          "type": "string"
+        },
+        "id": {
+          "type": "string"
+        },
+        "language": {
+          "type": "string"
+        },
+        "limit": {
+          "type": "integer"
+        },
+        "page": {
+          "type": "integer"
+        },
+        "search": {
+          "type": "string"
+        },
+        "sender_id": {
+          "type": "string"
+        },
+        "sort": {
+          "type": "string"
+        },
+        "state": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "context_id"
+      ],
+      "type": "object"
+    },
+    "outputSchema": {
+      "additionalProperties": true,
+      "type": "object"
+    }
+  },
+  {
+    "name": "get_sms_sender",
+    "description": "Read an SMS sender by id.",
+    "input": "context_id, id",
+    "title": "Get SMS sender",
+    "annotations": {
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": false,
+      "readOnlyHint": true
+    },
+    "permissions": [
+      "sms.templates.read"
+    ],
+    "approval": false,
+    "inputSchema": {
+      "additionalProperties": false,
+      "properties": {
+        "category": {
+          "type": "string"
+        },
+        "context_id": {
+          "type": "string"
+        },
+        "id": {
+          "type": "string"
+        },
+        "language": {
+          "type": "string"
+        },
+        "limit": {
+          "type": "integer"
+        },
+        "page": {
+          "type": "integer"
+        },
+        "search": {
+          "type": "string"
+        },
+        "sender_id": {
+          "type": "string"
+        },
+        "sort": {
+          "type": "string"
+        },
+        "state": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "context_id"
+      ],
+      "type": "object"
+    },
+    "outputSchema": {
+      "additionalProperties": true,
+      "type": "object"
+    }
+  },
+  {
+    "name": "get_sms_template",
+    "description": "Read exact DLT template text by id.",
+    "input": "context_id, id",
+    "title": "Get SMS template",
+    "annotations": {
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": false,
+      "readOnlyHint": true
+    },
+    "permissions": [
+      "sms.templates.read"
+    ],
+    "approval": false,
+    "inputSchema": {
+      "additionalProperties": false,
+      "properties": {
+        "category": {
+          "type": "string"
+        },
+        "context_id": {
+          "type": "string"
+        },
+        "id": {
+          "type": "string"
+        },
+        "language": {
+          "type": "string"
+        },
+        "limit": {
+          "type": "integer"
+        },
+        "page": {
+          "type": "integer"
+        },
+        "search": {
+          "type": "string"
+        },
+        "sender_id": {
+          "type": "string"
+        },
+        "sort": {
+          "type": "string"
+        },
+        "state": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "context_id"
+      ],
+      "type": "object"
+    },
+    "outputSchema": {
+      "additionalProperties": true,
+      "type": "object"
+    }
+  },
+  {
+    "name": "get_sms_template_variables",
+    "description": "Read ordered DLT variable types by template id.",
+    "input": "context_id, id",
+    "title": "Get SMS template variables",
+    "annotations": {
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": false,
+      "readOnlyHint": true
+    },
+    "permissions": [
+      "sms.templates.read"
+    ],
+    "approval": false,
+    "inputSchema": {
+      "additionalProperties": false,
+      "properties": {
+        "category": {
+          "type": "string"
+        },
+        "context_id": {
+          "type": "string"
+        },
+        "id": {
+          "type": "string"
+        },
+        "language": {
+          "type": "string"
+        },
+        "limit": {
+          "type": "integer"
+        },
+        "page": {
+          "type": "integer"
+        },
+        "search": {
+          "type": "string"
+        },
+        "sender_id": {
+          "type": "string"
+        },
+        "sort": {
+          "type": "string"
+        },
+        "state": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "context_id"
+      ],
+      "type": "object"
+    },
+    "outputSchema": {
+      "additionalProperties": true,
+      "type": "object"
+    }
+  },
+  {
+    "name": "list_sms_template_requests",
+    "description": "List SMS template requests received by Support. Requested does not mean submitted to an operator.",
+    "input": "context_id, page, limit",
+    "title": "List SMS template requests",
+    "annotations": {
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": false,
+      "readOnlyHint": true
+    },
+    "permissions": [
+      "sms.templates.read"
+    ],
+    "approval": false,
+    "inputSchema": {
+      "additionalProperties": false,
+      "properties": {
+        "category": {
+          "type": "string"
+        },
+        "context_id": {
+          "type": "string"
+        },
+        "id": {
+          "type": "string"
+        },
+        "language": {
+          "type": "string"
+        },
+        "limit": {
+          "type": "integer"
+        },
+        "page": {
+          "type": "integer"
+        },
+        "search": {
+          "type": "string"
+        },
+        "sender_id": {
+          "type": "string"
+        },
+        "sort": {
+          "type": "string"
+        },
+        "state": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "context_id"
+      ],
+      "type": "object"
+    },
+    "outputSchema": {
+      "additionalProperties": true,
+      "type": "object"
+    }
+  },
+  {
+    "name": "get_sms_template_request_status",
+    "description": "Look up an SMS Support request by request id or approval id. Only approved linked records have a DLT ID.",
+    "input": "context_id, id",
+    "title": "Get SMS template request status",
+    "annotations": {
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": false,
+      "readOnlyHint": true
+    },
+    "permissions": [
+      "sms.templates.read"
+    ],
+    "approval": false,
+    "inputSchema": {
+      "additionalProperties": false,
+      "properties": {
+        "category": {
+          "type": "string"
+        },
+        "context_id": {
+          "type": "string"
+        },
+        "id": {
+          "type": "string"
+        },
+        "language": {
+          "type": "string"
+        },
+        "limit": {
+          "type": "integer"
+        },
+        "page": {
+          "type": "integer"
+        },
+        "search": {
+          "type": "string"
+        },
+        "sender_id": {
+          "type": "string"
+        },
+        "sort": {
+          "type": "string"
+        },
+        "state": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "context_id"
+      ],
+      "type": "object"
+    },
+    "outputSchema": {
+      "additionalProperties": true,
+      "type": "object"
+    }
+  },
+  {
+    "name": "list_sms_template_rejections",
+    "description": "List rejected SMS Support template requests.",
+    "input": "context_id, page, limit",
+    "title": "List SMS template rejections",
+    "annotations": {
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": false,
+      "readOnlyHint": true
+    },
+    "permissions": [
+      "sms.templates.read"
+    ],
+    "approval": false,
+    "inputSchema": {
+      "additionalProperties": false,
+      "properties": {
+        "category": {
+          "type": "string"
+        },
+        "context_id": {
+          "type": "string"
+        },
+        "id": {
+          "type": "string"
+        },
+        "language": {
+          "type": "string"
+        },
+        "limit": {
+          "type": "integer"
+        },
+        "page": {
+          "type": "integer"
+        },
+        "search": {
+          "type": "string"
+        },
+        "sender_id": {
+          "type": "string"
+        },
+        "sort": {
+          "type": "string"
+        },
+        "state": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "context_id"
       ],
       "type": "object"
     },
@@ -4727,6 +6905,50 @@
     }
   },
   {
+    "name": "approve_change",
+    "description": "Approve one exact pending change after a new explicit user confirmation. Requires change approvals enabled before the request. Use approve_only unless the user explicitly requested approve_and_submit_to_meta for a WhatsApp template creation. Never authorizes a send.",
+    "input": "context_id, approval_id, operation, decision",
+    "title": "Approve change",
+    "annotations": {
+      "destructiveHint": true,
+      "idempotentHint": true,
+      "openWorldHint": true,
+      "readOnlyHint": false
+    },
+    "permissions": [
+      "workspace.read"
+    ],
+    "approval": false,
+    "inputSchema": {
+      "additionalProperties": false,
+      "properties": {
+        "approval_id": {
+          "type": "string"
+        },
+        "context_id": {
+          "type": "string"
+        },
+        "decision": {
+          "type": "string"
+        },
+        "operation": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "context_id",
+        "approval_id",
+        "operation",
+        "decision"
+      ],
+      "type": "object"
+    },
+    "outputSchema": {
+      "additionalProperties": true,
+      "type": "object"
+    }
+  },
+  {
     "name": "approve_send",
     "description": "Authorize one pending send in chat approval mode. Requires explicit user confirmation of the exact preview in a subsequent reply. Approval spends credits and may initiate delivery even if the response is lost.",
     "input": "context_id, approval_id",
@@ -4903,6 +7125,36 @@
     },
     "outputSchema": {
       "additionalProperties": true,
+      "type": "object"
+    }
+  },
+  {
+    "name": "get_merchant_payment_summary",
+    "description": "Summarize recent INR collections and refunds for the assigned workspace merchant. Includes a review URL where an owner or admin must confirm any payment action. No customer, credential or payment link data.",
+    "input": "context_id",
+    "title": "Get merchant payment summary",
+    "annotations": {
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": false,
+      "readOnlyHint": true
+    },
+    "permissions": [
+      "payments.read"
+    ],
+    "approval": false,
+    "inputSchema": {
+      "additionalProperties": false,
+      "properties": {
+        "context_id": {
+          "maxLength": 128,
+          "minLength": 1,
+          "type": "string"
+        }
+      },
+      "required": [
+        "context_id"
+      ],
       "type": "object"
     }
   },
@@ -5143,6 +7395,1071 @@
       "required": [
         "context_id"
       ],
+      "type": "object"
+    }
+  },
+  {
+    "name": "get_mcp_capabilities",
+    "description": "Inspect effective tool access for this workspace, server schema version and refresh instructions. Does not check funding or send messages.",
+    "input": "context_id",
+    "title": "Get mcp capabilities",
+    "annotations": {
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": false,
+      "readOnlyHint": true
+    },
+    "permissions": [
+      "workspace.read"
+    ],
+    "approval": false,
+    "inputSchema": {
+      "additionalProperties": false,
+      "properties": {
+        "context_id": {
+          "maxLength": 128,
+          "minLength": 1,
+          "type": "string"
+        }
+      },
+      "required": [
+        "context_id"
+      ],
+      "type": "object"
+    },
+    "outputSchema": {
+      "required": [
+        "workspace",
+        "capabilities",
+        "server_version"
+      ],
+      "type": "object"
+    }
+  },
+  {
+    "name": "create_sms_template_draft",
+    "description": "Save a separate internal SMS draft after approval. No registration or delivery.",
+    "input": "context_id, request_id, sender_id, category, name, body, description, purpose, examples",
+    "title": "Request approval to create SMS template draft",
+    "annotations": {
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": false,
+      "readOnlyHint": false
+    },
+    "permissions": [
+      "sms.templates.read",
+      "sms.templates.write"
+    ],
+    "approval": true,
+    "inputSchema": {
+      "additionalProperties": false,
+      "properties": {
+        "body": {
+          "type": "string"
+        },
+        "category": {
+          "type": "string"
+        },
+        "context_id": {
+          "type": "string"
+        },
+        "description": {
+          "type": "string"
+        },
+        "examples": {
+          "description": "Ordered synthetic samples. Use an empty array for fixed content.",
+          "items": {
+            "type": "string"
+          },
+          "type": [
+            "null",
+            "array"
+          ]
+        },
+        "name": {
+          "type": "string"
+        },
+        "purpose": {
+          "description": "When this message is triggered.",
+          "type": "string"
+        },
+        "request_id": {
+          "description": "Unique 8-96 character request ID. Reuse only to retry identical content.",
+          "type": "string"
+        },
+        "sender_id": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "context_id",
+        "request_id",
+        "name",
+        "body",
+        "sender_id",
+        "category",
+        "description",
+        "purpose",
+        "examples"
+      ],
+      "type": "object"
+    },
+    "outputSchema": {
+      "additionalProperties": true,
+      "type": "object"
+    }
+  },
+  {
+    "name": "update_sms_template_draft",
+    "description": "Replace an exact SMS draft revision after approval. No registration or delivery.",
+    "input": "context_id, request_id, record_id, revision, sender_id, category, name, body, description, purpose, examples",
+    "title": "Request approval to update SMS template draft",
+    "annotations": {
+      "destructiveHint": true,
+      "idempotentHint": true,
+      "openWorldHint": false,
+      "readOnlyHint": false
+    },
+    "permissions": [
+      "sms.templates.read",
+      "sms.templates.write"
+    ],
+    "approval": true,
+    "inputSchema": {
+      "additionalProperties": false,
+      "properties": {
+        "body": {
+          "type": "string"
+        },
+        "category": {
+          "type": "string"
+        },
+        "context_id": {
+          "type": "string"
+        },
+        "description": {
+          "type": "string"
+        },
+        "examples": {
+          "description": "Ordered synthetic samples. Use an empty array for fixed content.",
+          "items": {
+            "type": "string"
+          },
+          "type": [
+            "null",
+            "array"
+          ]
+        },
+        "name": {
+          "type": "string"
+        },
+        "purpose": {
+          "description": "When this message is triggered.",
+          "type": "string"
+        },
+        "record_id": {
+          "type": "string"
+        },
+        "request_id": {
+          "description": "Unique 8-96 character request ID. Reuse only to retry identical content.",
+          "type": "string"
+        },
+        "revision": {
+          "type": "integer"
+        },
+        "sender_id": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "context_id",
+        "request_id",
+        "name",
+        "body",
+        "sender_id",
+        "category",
+        "description",
+        "purpose",
+        "examples",
+        "record_id",
+        "revision"
+      ],
+      "type": "object"
+    },
+    "outputSchema": {
+      "additionalProperties": true,
+      "type": "object"
+    }
+  },
+  {
+    "name": "withdraw_sms_template_request",
+    "description": "Request approval to withdraw a requested template before Support starts work.",
+    "input": "context_id, request_id, record_id, revision",
+    "title": "Request approval to withdraw SMS template request",
+    "annotations": {
+      "destructiveHint": true,
+      "idempotentHint": true,
+      "openWorldHint": false,
+      "readOnlyHint": false
+    },
+    "permissions": [
+      "sms.templates.read",
+      "sms.templates.write"
+    ],
+    "approval": true,
+    "inputSchema": {
+      "additionalProperties": false,
+      "properties": {
+        "context_id": {
+          "type": "string"
+        },
+        "record_id": {
+          "type": "string"
+        },
+        "request_id": {
+          "type": "string"
+        },
+        "revision": {
+          "type": "integer"
+        }
+      },
+      "required": [
+        "context_id",
+        "request_id",
+        "record_id",
+        "revision"
+      ],
+      "type": "object"
+    },
+    "outputSchema": {
+      "additionalProperties": true,
+      "type": "object"
+    }
+  },
+  {
+    "name": "update_sms_template_request",
+    "description": "Request approval to cancel an untouched Support request and file its corrected replacement atomically. A new Support ID is issued.",
+    "input": "context_id, request_id, record_id, revision, sender_id, category, name, body, description, purpose, examples",
+    "title": "Request approval to update SMS template request",
+    "annotations": {
+      "destructiveHint": true,
+      "idempotentHint": true,
+      "openWorldHint": false,
+      "readOnlyHint": false
+    },
+    "permissions": [
+      "sms.templates.read",
+      "sms.templates.write",
+      "sms.templates.request"
+    ],
+    "approval": true,
+    "inputSchema": {
+      "additionalProperties": false,
+      "properties": {
+        "body": {
+          "type": "string"
+        },
+        "category": {
+          "type": "string"
+        },
+        "context_id": {
+          "type": "string"
+        },
+        "description": {
+          "type": "string"
+        },
+        "examples": {
+          "description": "Ordered synthetic samples. Use an empty array for fixed content.",
+          "items": {
+            "type": "string"
+          },
+          "type": [
+            "null",
+            "array"
+          ]
+        },
+        "name": {
+          "type": "string"
+        },
+        "purpose": {
+          "description": "When this message is triggered.",
+          "type": "string"
+        },
+        "record_id": {
+          "type": "string"
+        },
+        "request_id": {
+          "description": "Unique 8-96 character request ID. Reuse only to retry identical content.",
+          "type": "string"
+        },
+        "revision": {
+          "type": "integer"
+        },
+        "sender_id": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "context_id",
+        "request_id",
+        "name",
+        "body",
+        "sender_id",
+        "category",
+        "description",
+        "purpose",
+        "examples",
+        "record_id",
+        "revision"
+      ],
+      "type": "object"
+    },
+    "outputSchema": {
+      "additionalProperties": true,
+      "type": "object"
+    }
+  },
+  {
+    "name": "resubmit_sms_template_request",
+    "description": "Request approval to file a corrected registration after rejection. Retains the rejected request.",
+    "input": "context_id, request_id, record_id, revision, sender_id, category, name, body, description, purpose, examples",
+    "title": "Request approval to resubmit SMS template request",
+    "annotations": {
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": false,
+      "readOnlyHint": false
+    },
+    "permissions": [
+      "sms.templates.read",
+      "sms.templates.write",
+      "sms.templates.request"
+    ],
+    "approval": true,
+    "inputSchema": {
+      "additionalProperties": false,
+      "properties": {
+        "body": {
+          "type": "string"
+        },
+        "category": {
+          "type": "string"
+        },
+        "context_id": {
+          "type": "string"
+        },
+        "description": {
+          "type": "string"
+        },
+        "examples": {
+          "description": "Ordered synthetic samples. Use an empty array for fixed content.",
+          "items": {
+            "type": "string"
+          },
+          "type": [
+            "null",
+            "array"
+          ]
+        },
+        "name": {
+          "type": "string"
+        },
+        "purpose": {
+          "description": "When this message is triggered.",
+          "type": "string"
+        },
+        "record_id": {
+          "type": "string"
+        },
+        "request_id": {
+          "description": "Unique 8-96 character request ID. Reuse only to retry identical content.",
+          "type": "string"
+        },
+        "revision": {
+          "type": "integer"
+        },
+        "sender_id": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "context_id",
+        "request_id",
+        "name",
+        "body",
+        "sender_id",
+        "category",
+        "description",
+        "purpose",
+        "examples",
+        "record_id",
+        "revision"
+      ],
+      "type": "object"
+    },
+    "outputSchema": {
+      "additionalProperties": true,
+      "type": "object"
+    }
+  },
+  {
+    "name": "list_sms_template_drafts",
+    "description": "Read saved internal SMS drafts by id or search text. No operator status.",
+    "input": "context_id, page, limit",
+    "title": "List SMS template drafts",
+    "annotations": {
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": false,
+      "readOnlyHint": true
+    },
+    "permissions": [
+      "sms.templates.read"
+    ],
+    "approval": false,
+    "inputSchema": {
+      "additionalProperties": false,
+      "properties": {
+        "category": {
+          "type": "string"
+        },
+        "context_id": {
+          "type": "string"
+        },
+        "id": {
+          "type": "string"
+        },
+        "language": {
+          "type": "string"
+        },
+        "limit": {
+          "type": "integer"
+        },
+        "page": {
+          "type": "integer"
+        },
+        "search": {
+          "type": "string"
+        },
+        "sender_id": {
+          "type": "string"
+        },
+        "sort": {
+          "type": "string"
+        },
+        "state": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "context_id"
+      ],
+      "type": "object"
+    },
+    "outputSchema": {
+      "additionalProperties": true,
+      "type": "object"
+    }
+  },
+  {
+    "name": "register_existing_sms_template",
+    "description": "Request create_sms_template approval to register existing DLT text and ID with an active sender. No delivery.",
+    "input": "context_id, request_id, name, body, sender_id, dlt_template_id, category",
+    "title": "Request approval to register existing SMS template",
+    "annotations": {
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": false,
+      "readOnlyHint": false
+    },
+    "permissions": [
+      "sms.request"
+    ],
+    "approval": true,
+    "inputSchema": {
+      "additionalProperties": false,
+      "properties": {
+        "body": {
+          "type": "string"
+        },
+        "category": {
+          "type": "string"
+        },
+        "context_id": {
+          "type": "string"
+        },
+        "dlt_template_id": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        },
+        "request_id": {
+          "description": "Unique 8-96 character request ID. Reuse only to retry identical content.",
+          "type": "string"
+        },
+        "sender_id": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "context_id",
+        "request_id",
+        "name",
+        "body",
+        "sender_id",
+        "dlt_template_id",
+        "category"
+      ],
+      "type": "object"
+    },
+    "outputSchema": {
+      "additionalProperties": true,
+      "type": "object"
+    }
+  },
+  {
+    "name": "import_sms_templates",
+    "description": "Request separate create_sms_template approvals for up to 20 existing DLT registrations. Use a unique request_id per item.",
+    "input": "items",
+    "title": "Request approval to import SMS templates",
+    "annotations": {
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": false,
+      "readOnlyHint": false
+    },
+    "permissions": [
+      "sms.request"
+    ],
+    "approval": true,
+    "inputSchema": {
+      "additionalProperties": false,
+      "properties": {
+        "items": {
+          "items": {
+            "additionalProperties": false,
+            "properties": {
+              "body": {
+                "type": "string"
+              },
+              "category": {
+                "type": "string"
+              },
+              "context_id": {
+                "type": "string"
+              },
+              "dlt_template_id": {
+                "type": "string"
+              },
+              "name": {
+                "type": "string"
+              },
+              "request_id": {
+                "description": "Unique 8-96 character request ID. Reuse only to retry identical content.",
+                "type": "string"
+              },
+              "sender_id": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "context_id",
+              "request_id",
+              "name",
+              "body",
+              "sender_id",
+              "dlt_template_id",
+              "category"
+            ],
+            "type": "object"
+          },
+          "type": [
+            "null",
+            "array"
+          ]
+        }
+      },
+      "required": [
+        "items"
+      ],
+      "type": "object"
+    },
+    "outputSchema": {
+      "additionalProperties": true,
+      "type": "object"
+    }
+  },
+  {
+    "name": "sync_sms_templates",
+    "description": "Reconcile saved SMS templates with linked approved Support records on read. No external operator polling or changes. Paginated by page and limit.",
+    "input": "context_id, page, limit",
+    "title": "Sync SMS templates",
+    "annotations": {
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": false,
+      "readOnlyHint": true
+    },
+    "permissions": [
+      "sms.templates.read"
+    ],
+    "approval": false,
+    "inputSchema": {
+      "additionalProperties": false,
+      "properties": {
+        "category": {
+          "type": "string"
+        },
+        "context_id": {
+          "type": "string"
+        },
+        "id": {
+          "type": "string"
+        },
+        "language": {
+          "type": "string"
+        },
+        "limit": {
+          "type": "integer"
+        },
+        "page": {
+          "type": "integer"
+        },
+        "search": {
+          "type": "string"
+        },
+        "sender_id": {
+          "type": "string"
+        },
+        "sort": {
+          "type": "string"
+        },
+        "state": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "context_id"
+      ],
+      "type": "object"
+    },
+    "outputSchema": {
+      "additionalProperties": true,
+      "type": "object"
+    }
+  },
+  {
+    "name": "request_whatsapp_template_appeal",
+    "description": "Prepare a manual appeal using current Meta rejection details. Only the user can submit it in Business Support Home. This tool files nothing.",
+    "input": "context_id, id",
+    "title": "Request WhatsApp template appeal",
+    "annotations": {
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": false,
+      "readOnlyHint": true
+    },
+    "permissions": [
+      "whatsapp.templates.read"
+    ],
+    "approval": false,
+    "inputSchema": {
+      "additionalProperties": false,
+      "properties": {
+        "category": {
+          "type": "string"
+        },
+        "context_id": {
+          "type": "string"
+        },
+        "id": {
+          "type": "string"
+        },
+        "language": {
+          "type": "string"
+        },
+        "limit": {
+          "type": "integer"
+        },
+        "page": {
+          "type": "integer"
+        },
+        "search": {
+          "type": "string"
+        },
+        "sender_id": {
+          "type": "string"
+        },
+        "sort": {
+          "type": "string"
+        },
+        "state": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "context_id"
+      ],
+      "type": "object"
+    },
+    "outputSchema": {
+      "additionalProperties": true,
+      "type": "object"
+    }
+  },
+  {
+    "name": "request_whatsapp_category_review",
+    "description": "Prepare a manual category review using current provider details. No appeal is filed. Check eligibility and deadline in Business Support Home.",
+    "input": "context_id, id",
+    "title": "Request WhatsApp category review",
+    "annotations": {
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": false,
+      "readOnlyHint": true
+    },
+    "permissions": [
+      "whatsapp.templates.read"
+    ],
+    "approval": false,
+    "inputSchema": {
+      "additionalProperties": false,
+      "properties": {
+        "category": {
+          "type": "string"
+        },
+        "context_id": {
+          "type": "string"
+        },
+        "id": {
+          "type": "string"
+        },
+        "language": {
+          "type": "string"
+        },
+        "limit": {
+          "type": "integer"
+        },
+        "page": {
+          "type": "integer"
+        },
+        "search": {
+          "type": "string"
+        },
+        "sender_id": {
+          "type": "string"
+        },
+        "sort": {
+          "type": "string"
+        },
+        "state": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "context_id"
+      ],
+      "type": "object"
+    },
+    "outputSchema": {
+      "additionalProperties": true,
+      "type": "object"
+    }
+  },
+  {
+    "name": "list_sms_template_catalog",
+    "description": "List organization SMS templates independently of delivery. Filter by sender_id, category, state or search.",
+    "input": "context_id, page, limit",
+    "title": "List SMS template catalog",
+    "annotations": {
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": false,
+      "readOnlyHint": true
+    },
+    "permissions": [
+      "sms.templates.read"
+    ],
+    "approval": false,
+    "inputSchema": {
+      "additionalProperties": false,
+      "properties": {
+        "category": {
+          "type": "string"
+        },
+        "context_id": {
+          "type": "string"
+        },
+        "id": {
+          "type": "string"
+        },
+        "language": {
+          "type": "string"
+        },
+        "limit": {
+          "type": "integer"
+        },
+        "page": {
+          "type": "integer"
+        },
+        "search": {
+          "type": "string"
+        },
+        "sender_id": {
+          "type": "string"
+        },
+        "sort": {
+          "type": "string"
+        },
+        "state": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "context_id"
+      ],
+      "type": "object"
+    },
+    "outputSchema": {
+      "additionalProperties": true,
+      "type": "object"
+    }
+  },
+  {
+    "name": "get_sms_template_rejection_reason",
+    "description": "Read Support registration status and any rejection note by request id.",
+    "input": "context_id, id",
+    "title": "Get SMS template rejection reason",
+    "annotations": {
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": false,
+      "readOnlyHint": true
+    },
+    "permissions": [
+      "sms.templates.read"
+    ],
+    "approval": false,
+    "inputSchema": {
+      "additionalProperties": false,
+      "properties": {
+        "category": {
+          "type": "string"
+        },
+        "context_id": {
+          "type": "string"
+        },
+        "id": {
+          "type": "string"
+        },
+        "language": {
+          "type": "string"
+        },
+        "limit": {
+          "type": "integer"
+        },
+        "page": {
+          "type": "integer"
+        },
+        "search": {
+          "type": "string"
+        },
+        "sender_id": {
+          "type": "string"
+        },
+        "sort": {
+          "type": "string"
+        },
+        "state": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "context_id"
+      ],
+      "type": "object"
+    },
+    "outputSchema": {
+      "additionalProperties": true,
+      "type": "object"
+    }
+  },
+  {
+    "name": "get_whatsapp_sender",
+    "description": "Read an authorized template sender account by id. This does not confirm delivery readiness.",
+    "input": "context_id, id",
+    "title": "Get WhatsApp sender",
+    "annotations": {
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": false,
+      "readOnlyHint": true
+    },
+    "permissions": [
+      "whatsapp.templates.read"
+    ],
+    "approval": false,
+    "inputSchema": {
+      "additionalProperties": false,
+      "properties": {
+        "category": {
+          "type": "string"
+        },
+        "context_id": {
+          "type": "string"
+        },
+        "id": {
+          "type": "string"
+        },
+        "language": {
+          "type": "string"
+        },
+        "limit": {
+          "type": "integer"
+        },
+        "page": {
+          "type": "integer"
+        },
+        "search": {
+          "type": "string"
+        },
+        "sender_id": {
+          "type": "string"
+        },
+        "sort": {
+          "type": "string"
+        },
+        "state": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "context_id"
+      ],
+      "type": "object"
+    },
+    "outputSchema": {
+      "additionalProperties": true,
+      "type": "object"
+    }
+  },
+  {
+    "name": "get_whatsapp_template_rejection_reason",
+    "description": "Check Meta's current rejection details for the original template id without editing it.",
+    "input": "context_id, id",
+    "title": "Get WhatsApp template rejection reason",
+    "annotations": {
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": false,
+      "readOnlyHint": true
+    },
+    "permissions": [
+      "whatsapp.templates.read"
+    ],
+    "approval": false,
+    "inputSchema": {
+      "additionalProperties": false,
+      "properties": {
+        "category": {
+          "type": "string"
+        },
+        "context_id": {
+          "type": "string"
+        },
+        "id": {
+          "type": "string"
+        },
+        "language": {
+          "type": "string"
+        },
+        "limit": {
+          "type": "integer"
+        },
+        "page": {
+          "type": "integer"
+        },
+        "search": {
+          "type": "string"
+        },
+        "sender_id": {
+          "type": "string"
+        },
+        "sort": {
+          "type": "string"
+        },
+        "state": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "context_id"
+      ],
+      "type": "object"
+    },
+    "outputSchema": {
+      "additionalProperties": true,
+      "type": "object"
+    }
+  },
+  {
+    "name": "list_whatsapp_template_versions",
+    "description": "Read retained submission and edit history for a WhatsApp template by id. Missing historical content is not inferred.",
+    "input": "context_id, id",
+    "title": "List WhatsApp template versions",
+    "annotations": {
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": false,
+      "readOnlyHint": true
+    },
+    "permissions": [
+      "whatsapp.templates.read"
+    ],
+    "approval": false,
+    "inputSchema": {
+      "additionalProperties": false,
+      "properties": {
+        "category": {
+          "type": "string"
+        },
+        "context_id": {
+          "type": "string"
+        },
+        "id": {
+          "type": "string"
+        },
+        "language": {
+          "type": "string"
+        },
+        "limit": {
+          "type": "integer"
+        },
+        "page": {
+          "type": "integer"
+        },
+        "search": {
+          "type": "string"
+        },
+        "sender_id": {
+          "type": "string"
+        },
+        "sort": {
+          "type": "string"
+        },
+        "state": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "context_id"
+      ],
+      "type": "object"
+    },
+    "outputSchema": {
+      "additionalProperties": true,
       "type": "object"
     }
   },

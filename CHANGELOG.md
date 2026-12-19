@@ -1,3 +1,16 @@
+# 0.6.1 · Draft and request revisions
+
+- Duplicate WhatsApp drafts and archive or restore them with separate permission.
+- Save SMS drafts, withdraw unprocessed Support requests and request corrected registrations after review.
+- Existing connections keep their current grants.
+
+# 0.6.0 · WhatsApp and SMS template reviews
+
+- Compare client discovery with get_mcp_capabilities. Review rejected text edits on the Account page, inspect revision receipts and request separate batch approvals.
+- Inspect WhatsApp catalogs and stored revisions independently of live delivery. Preview and request template changes, submit explicitly reviewed revisions and refresh provider status.
+- Request SMS registration through Support without a DLT ID and look up registration status.
+- Change decisions require separate delegation. Authorize template permissions in Connected apps before use.
+
 # 0.5.2 · Working draft publication
 
 - Publish an explicitly approved draft revision from version zero or an existing base. Exact retries return the recorded publication. Empty history returns an array.
