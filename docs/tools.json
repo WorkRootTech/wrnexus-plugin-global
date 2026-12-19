@@ -1295,7 +1295,7 @@
   },
   {
     "name": "list_webhook_deliveries",
-    "description": "Review the 100 latest webhook deliveries, attempts, timestamps and HTTP results. Excludes payloads and destinations.",
+    "description": "Trace up to 100 deliveries by project, channel, message_id, event_id or environment (live, tester, simulated). Includes routing decisions for an exact message. No payloads or destinations.",
     "input": "context_id",
     "title": "List webhook deliveries",
     "annotations": {
@@ -1311,7 +1311,32 @@
     "inputSchema": {
       "additionalProperties": false,
       "properties": {
+        "channel": {
+          "maxLength": 128,
+          "minLength": 1,
+          "type": "string"
+        },
         "context_id": {
+          "maxLength": 128,
+          "minLength": 1,
+          "type": "string"
+        },
+        "environment": {
+          "maxLength": 128,
+          "minLength": 1,
+          "type": "string"
+        },
+        "event_id": {
+          "maxLength": 128,
+          "minLength": 1,
+          "type": "string"
+        },
+        "message_id": {
+          "maxLength": 128,
+          "minLength": 1,
+          "type": "string"
+        },
+        "project": {
           "maxLength": 128,
           "minLength": 1,
           "type": "string"

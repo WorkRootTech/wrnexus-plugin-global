@@ -1,3 +1,7 @@
+# 0.6.4 · Project webhook diagnostics
+
+Trace live and verified tester deliveries by project, message, event and channel without exposing recipient details.
+
 # 0.6.3 · Verified testers
 
 - Test API keys send real messages to verified project testers. Remove obsolete simulation tools. Live MCP sends still require approval.
