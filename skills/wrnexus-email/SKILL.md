@@ -35,3 +35,5 @@ For a plain-text template requiring Account approval, use create_email_template 
 Test API keys send real messages to OTP-verified project testers only. In Project choose Testers below Webhooks, then Add tester. Never request a key or verification code in chat. The organization shares 50 WRNexus-funded deliveries per rolling 24 hours. Do not use a live MCP send to test a project key.
 
 Use get_email_delivery_summary with context_id, message_id and optional project to inspect delivery and tracking without recipient data. Compare list_webhook_deliveries with the same project, message_id and channel email if webhooks.read is granted. Submitted means relay acceptance only. Never resend because confirmation is missing. Use existing operator review for historical evidence.
+
+Use track_opens and track_clicks only with explicit permission on send_email and send_email_campaign. Include tracking choices in approval. Never enable on authentication or sensitive links. Inspect get_email_delivery_summary with message_id and project. Pixel loads and link requests may come from scanners. Never visit a tracking URL to verify it.

@@ -5141,6 +5141,20 @@
         },
         "subject": {
           "type": "string"
+        },
+        "track_clicks": {
+          "description": "Request tracking for eligible public links only.",
+          "type": [
+            "null",
+            "boolean"
+          ]
+        },
+        "track_opens": {
+          "description": "Request estimated opens for eligible messages with recipient permission.",
+          "type": [
+            "null",
+            "boolean"
+          ]
         }
       },
       "required": [
@@ -5200,6 +5214,20 @@
         },
         "subject": {
           "type": "string"
+        },
+        "track_clicks": {
+          "description": "Request tracking for eligible public links only.",
+          "type": [
+            "null",
+            "boolean"
+          ]
+        },
+        "track_opens": {
+          "description": "Request estimated opens for eligible messages with recipient permission.",
+          "type": [
+            "null",
+            "boolean"
+          ]
         }
       },
       "required": [

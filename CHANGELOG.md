@@ -1,3 +1,7 @@
+# 0.6.6 · Email engagement
+
+Request independent open and click signals on reviewed Email sends. Inspect tracking and unique clicks by message ID.
+
 # 0.6.5 · Email delivery trace
 
 Inspect a message by ID with get_email_delivery_summary. Compare confirmed events with project webhook history.
