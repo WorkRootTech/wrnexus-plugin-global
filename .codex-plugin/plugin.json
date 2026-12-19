@@ -1,6 +1,6 @@
 {
   "name": "wrnexus",
-  "version": "0.6.4",
+  "version": "0.6.5",
   "description": "Connect WRNexus workspaces, read reports and mail, manage contacts and request approval for messages and changes.",
   "author": {
     "name": "WRNexus",

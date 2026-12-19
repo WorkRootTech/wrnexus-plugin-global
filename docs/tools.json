@@ -741,7 +741,7 @@
   },
   {
     "name": "get_email_delivery_summary",
-    "description": "Count email delivery outcomes for messages created in the last 30 days, separated by live and preview mode.",
+    "description": "Count email outcomes over 30 days or pass message_id to trace one email, tracking settings and confirmed events. Optional project filter for the message. No message content or recipients.",
     "input": "context_id",
     "title": "Get email delivery summary",
     "annotations": {
@@ -758,6 +758,16 @@
       "additionalProperties": false,
       "properties": {
         "context_id": {
+          "maxLength": 128,
+          "minLength": 1,
+          "type": "string"
+        },
+        "message_id": {
+          "maxLength": 128,
+          "minLength": 1,
+          "type": "string"
+        },
+        "project": {
           "maxLength": 128,
           "minLength": 1,
           "type": "string"

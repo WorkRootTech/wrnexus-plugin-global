@@ -1,3 +1,7 @@
+# 0.6.5 · Email delivery trace
+
+Inspect a message by ID with get_email_delivery_summary. Compare confirmed events with project webhook history.
+
 # 0.6.4 · Project webhook diagnostics
 
 Trace live and verified tester deliveries by project, message, event and channel without exposing recipient details.
