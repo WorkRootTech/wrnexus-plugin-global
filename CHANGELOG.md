@@ -1,3 +1,7 @@
+# 0.6.2 · WhatsApp simulation
+
+- Inspect test history and simulate approved templates without sending WhatsApp messages. Requires explicit simulation permission.
+
 # 0.6.1 · Draft and request revisions
 
 - Duplicate WhatsApp drafts and archive or restore them with separate permission.
