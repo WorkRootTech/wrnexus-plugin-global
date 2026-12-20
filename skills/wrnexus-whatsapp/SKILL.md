@@ -37,3 +37,5 @@ Use duplicate_whatsapp_template with a new name for an internal draft. Only requ
 Use request_whatsapp_template_appeal and request_whatsapp_category_review for current guidance only. The customer files the request with Meta. Never report an appeal as submitted by these tools. Archiving needs a separate decision on the Account page.
 
 Test API keys send real messages to OTP-verified project testers only. In Project choose Testers below Webhooks, then Add tester. Never request a key or verification code in chat. The organization shares 50 WRNexus-funded deliveries per rolling 24 hours. Do not use a live MCP send to test a project key.
+
+Use list_whatsapp_template_catalog for approved, pending and rejected records even if live delivery is unavailable. Inspect list_whatsapp_templates readiness for the selected sender. Never treat a preflight as authorization to send.

@@ -5062,7 +5062,7 @@
   },
   {
     "name": "list_whatsapp_templates",
-    "description": "List template delivery options for a sender, including campaign options when audience_id is provided.",
+    "description": "Read sender delivery prerequisites and compatible text options. An audience selects campaign checks. Use list_whatsapp_template_catalog for all template formats and states.",
     "input": "context_id, sender_id",
     "title": "List WhatsApp templates",
     "annotations": {
@@ -7253,7 +7253,7 @@
   },
   {
     "name": "list_sms_templates",
-    "description": "Read organization SMS templates and senders.",
+    "description": "Read registered SMS records and senders. For pending requests and drafts use list_sms_template_catalog with state all.",
     "input": "context_id",
     "title": "List SMS templates",
     "annotations": {
@@ -8233,7 +8233,7 @@
   },
   {
     "name": "list_sms_template_catalog",
-    "description": "List organization SMS templates independently of delivery. Filter by sender_id, category, state or search.",
+    "description": "List SMS templates. Use state all for templates, Support registration requests and drafts together. Inspect record_type and follow has_more. Filter by sender_id, category, state or search.",
     "input": "context_id, page, limit",
     "title": "List SMS template catalog",
     "annotations": {

@@ -1,3 +1,7 @@
+# 0.7.0 · Channel discovery
+
+Inspect SMS records across stages with state all. Check WhatsApp sender prerequisites separately from delivery. Refresh tools after updating the plugin.
+
 # 0.6.6 · Email engagement
 
 Request independent open and click signals on reviewed Email sends. Inspect tracking and unique clicks by message ID.
