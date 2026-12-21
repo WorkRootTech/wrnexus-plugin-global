@@ -1,3 +1,7 @@
+# 0.7.1 · Tool discovery diagnostics
+
+Compare visible tools with workspace permissions and check the release inventory. Review actions remain private to the widget. Refresh the tool list after changing access.
+
 # 0.7.0 · Channel discovery
 
 Inspect SMS records across stages with state all. Check WhatsApp sender prerequisites separately from delivery. Refresh tools after updating the plugin.

@@ -1,6 +1,6 @@
 {
   "name": "wrnexus",
-  "version": "0.7.0",
+  "version": "0.7.1",
   "description": "Connect WRNexus workspaces, read reports and mail, manage contacts and request approval for messages and changes.",
   "mcpServers": {
     "wrnexus": {

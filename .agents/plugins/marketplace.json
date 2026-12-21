@@ -1,5 +1,5 @@
 {
-  "name": "wrnexus-plugins",
+  "name": "wrnexus-global",
   "interface": {
     "displayName": "WRNexus"
   },

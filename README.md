@@ -10,8 +10,12 @@ Sign in to WRNexus with MFA. An organization administrator must enable MCP in Or
 
 ```sh
 codex plugin marketplace add https://github.com/WorkRootTech/wrnexus-plugin-global.git
-codex plugin add wrnexus@wrnexus-plugins
+codex plugin add wrnexus@wrnexus-global
 ```
+
+For older Git sources check `codex plugin marketplace list`. Before 0.7.1, Claude and Codex both used the marketplace name `wrnexus-plugins`. Check the repository URL and use the global source above for Codex. Refresh tracked sources with `codex plugin marketplace upgrade` and apply the update in your host. A personal or administrator-managed copy has a separate publisher. Avoid duplicate connections and retain existing grants.
+
+Check [release metadata](https://mcp.wrnexus.com/release.json) and start a new conversation. Both get_workspace_permissions and get_mcp_capabilities accept optional plugin_version and client_tools (comma-separated exact model names without a server prefix). The comparison uses the connection-wide inventory across eligible workspaces. The authorized_model_tools field is specific to the selected workspace. A match covers names only. Widget-only actions stay private to the UI.
 
 ### Gemini CLI
 
@@ -25,7 +29,7 @@ For direct OAuth connections, use the [WRNexus MCP endpoint](https://mcp.wrnexus
 
 ## Refresh discovery after an upgrade
 
-Install 0.7.0 or newer, restart the host and refresh the remote tool list. Follow every tools/list nextCursor until absent, including empty pages. Compare with get_mcp_capabilities in the selected workspace. A connection can span multiple workspaces. Widget actions are reserved for the review UI. The server cannot observe a client's cached inventory. Check grants before reconnecting. The stateless transport requires a client refresh after permission changes.
+Install 0.7.1 or newer, restart the host and refresh the remote tool list. Follow every tools/list nextCursor until absent, including empty pages. Compare with get_mcp_capabilities in the selected workspace. A connection can span multiple workspaces. Widget actions are reserved for the review UI. The server cannot observe a client's cached inventory. Check grants before reconnecting. The stateless transport requires a client refresh after permission changes.
 
 Use list_sms_template_catalog with state all for a combined view of registrations, drafts and requests. Requested means Support received a request. Use list_whatsapp_template_catalog independently of live billing. Check list_whatsapp_templates for delivery prerequisites.
 

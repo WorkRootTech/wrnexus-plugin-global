@@ -27,7 +27,10 @@
         "context_id"
       ],
       "type": "object"
-    }
+    },
+    "visibility": "model",
+    "product": "tasks",
+    "oauth_scope": "wrnexus.connect"
   },
   {
     "name": "get_task_summary",
@@ -57,7 +60,10 @@
         "context_id"
       ],
       "type": "object"
-    }
+    },
+    "visibility": "model",
+    "product": "tasks",
+    "oauth_scope": "wrnexus.connect"
   },
   {
     "name": "list_recent_notes",
@@ -87,7 +93,10 @@
         "context_id"
       ],
       "type": "object"
-    }
+    },
+    "visibility": "model",
+    "product": "notes",
+    "oauth_scope": "wrnexus.connect"
   },
   {
     "name": "list_calendar_events",
@@ -117,7 +126,10 @@
         "context_id"
       ],
       "type": "object"
-    }
+    },
+    "visibility": "model",
+    "product": "calendar",
+    "oauth_scope": "wrnexus.connect"
   },
   {
     "name": "list_forms",
@@ -147,7 +159,10 @@
         "context_id"
       ],
       "type": "object"
-    }
+    },
+    "visibility": "model",
+    "product": "forms",
+    "oauth_scope": "wrnexus.connect"
   },
   {
     "name": "get_form_activity",
@@ -177,7 +192,10 @@
         "context_id"
       ],
       "type": "object"
-    }
+    },
+    "visibility": "model",
+    "product": "forms",
+    "oauth_scope": "wrnexus.connect"
   },
   {
     "name": "get_link_activity",
@@ -207,7 +225,10 @@
         "context_id"
       ],
       "type": "object"
-    }
+    },
+    "visibility": "model",
+    "product": "link",
+    "oauth_scope": "wrnexus.connect"
   },
   {
     "name": "get_contact_summary",
@@ -237,7 +258,10 @@
         "context_id"
       ],
       "type": "object"
-    }
+    },
+    "visibility": "model",
+    "product": "contacts",
+    "oauth_scope": "wrnexus.connect"
   },
   {
     "name": "list_recent_contacts",
@@ -267,7 +291,10 @@
         "context_id"
       ],
       "type": "object"
-    }
+    },
+    "visibility": "model",
+    "product": "contacts",
+    "oauth_scope": "wrnexus.connect"
   },
   {
     "name": "create_email_template_draft",
@@ -308,7 +335,10 @@
     "outputSchema": {
       "additionalProperties": true,
       "type": "object"
-    }
+    },
+    "visibility": "model",
+    "product": "email",
+    "oauth_scope": "wrnexus.connect"
   },
   {
     "name": "update_email_template",
@@ -349,7 +379,10 @@
     "outputSchema": {
       "additionalProperties": true,
       "type": "object"
-    }
+    },
+    "visibility": "model",
+    "product": "email",
+    "oauth_scope": "wrnexus.connect"
   },
   {
     "name": "duplicate_email_template",
@@ -390,7 +423,10 @@
     "outputSchema": {
       "additionalProperties": true,
       "type": "object"
-    }
+    },
+    "visibility": "model",
+    "product": "email",
+    "oauth_scope": "wrnexus.connect"
   },
   {
     "name": "publish_email_template",
@@ -452,7 +488,10 @@
     "outputSchema": {
       "additionalProperties": true,
       "type": "object"
-    }
+    },
+    "visibility": "model",
+    "product": "email",
+    "oauth_scope": "wrnexus.connect"
   },
   {
     "name": "get_email_template",
@@ -493,7 +532,10 @@
     "outputSchema": {
       "additionalProperties": true,
       "type": "object"
-    }
+    },
+    "visibility": "model",
+    "product": "email",
+    "oauth_scope": "wrnexus.connect"
   },
   {
     "name": "get_email_template_variables",
@@ -534,7 +576,10 @@
     "outputSchema": {
       "additionalProperties": true,
       "type": "object"
-    }
+    },
+    "visibility": "model",
+    "product": "email",
+    "oauth_scope": "wrnexus.connect"
   },
   {
     "name": "list_email_template_versions",
@@ -575,7 +620,10 @@
     "outputSchema": {
       "additionalProperties": true,
       "type": "object"
-    }
+    },
+    "visibility": "model",
+    "product": "email",
+    "oauth_scope": "wrnexus.connect"
   },
   {
     "name": "preview_email_template",
@@ -616,7 +664,10 @@
     "outputSchema": {
       "additionalProperties": true,
       "type": "object"
-    }
+    },
+    "visibility": "model",
+    "product": "email",
+    "oauth_scope": "wrnexus.connect"
   },
   {
     "name": "validate_email_template",
@@ -657,7 +708,10 @@
     "outputSchema": {
       "additionalProperties": true,
       "type": "object"
-    }
+    },
+    "visibility": "model",
+    "product": "email",
+    "oauth_scope": "wrnexus.connect"
   },
   {
     "name": "list_email_templates",
@@ -707,7 +761,10 @@
     "outputSchema": {
       "additionalProperties": true,
       "type": "object"
-    }
+    },
+    "visibility": "model",
+    "product": "email",
+    "oauth_scope": "wrnexus.connect"
   },
   {
     "name": "list_email_audiences",
@@ -737,7 +794,10 @@
         "context_id"
       ],
       "type": "object"
-    }
+    },
+    "visibility": "model",
+    "product": "email",
+    "oauth_scope": "wrnexus.connect"
   },
   {
     "name": "get_email_delivery_summary",
@@ -777,7 +837,10 @@
         "context_id"
       ],
       "type": "object"
-    }
+    },
+    "visibility": "model",
+    "product": "email",
+    "oauth_scope": "wrnexus.connect"
   },
   {
     "name": "get_sms_usage",
@@ -807,7 +870,10 @@
         "context_id"
       ],
       "type": "object"
-    }
+    },
+    "visibility": "model",
+    "product": "sms",
+    "oauth_scope": "wrnexus.connect"
   },
   {
     "name": "get_whatsapp_delivery_summary",
@@ -837,7 +903,10 @@
         "context_id"
       ],
       "type": "object"
-    }
+    },
+    "visibility": "model",
+    "product": "whatsapp",
+    "oauth_scope": "wrnexus.connect"
   },
   {
     "name": "get_bot_summary",
@@ -867,7 +936,10 @@
         "context_id"
       ],
       "type": "object"
-    }
+    },
+    "visibility": "model",
+    "product": "bots",
+    "oauth_scope": "wrnexus.connect"
   },
   {
     "name": "list_scheduled_workflows",
@@ -897,7 +969,10 @@
         "context_id"
       ],
       "type": "object"
-    }
+    },
+    "visibility": "model",
+    "product": "workflow",
+    "oauth_scope": "wrnexus.connect"
   },
   {
     "name": "get_workflow_run_summary",
@@ -927,7 +1002,10 @@
         "context_id"
       ],
       "type": "object"
-    }
+    },
+    "visibility": "model",
+    "product": "workflow",
+    "oauth_scope": "wrnexus.connect"
   },
   {
     "name": "get_webhook_delivery_summary",
@@ -957,7 +1035,10 @@
         "context_id"
       ],
       "type": "object"
-    }
+    },
+    "visibility": "model",
+    "product": "webhooks",
+    "oauth_scope": "wrnexus.connect"
   },
   {
     "name": "list_email_campaigns",
@@ -987,7 +1068,10 @@
         "context_id"
       ],
       "type": "object"
-    }
+    },
+    "visibility": "model",
+    "product": "email",
+    "oauth_scope": "wrnexus.connect"
   },
   {
     "name": "list_whatsapp_campaigns",
@@ -1017,7 +1101,10 @@
         "context_id"
       ],
       "type": "object"
-    }
+    },
+    "visibility": "model",
+    "product": "whatsapp",
+    "oauth_scope": "wrnexus.connect"
   },
   {
     "name": "list_whatsapp_audiences",
@@ -1047,7 +1134,10 @@
         "context_id"
       ],
       "type": "object"
-    }
+    },
+    "visibility": "model",
+    "product": "whatsapp",
+    "oauth_scope": "wrnexus.connect"
   },
   {
     "name": "get_sms_activity",
@@ -1077,7 +1167,10 @@
         "context_id"
       ],
       "type": "object"
-    }
+    },
+    "visibility": "model",
+    "product": "sms",
+    "oauth_scope": "wrnexus.connect"
   },
   {
     "name": "get_email_activity",
@@ -1107,7 +1200,10 @@
         "context_id"
       ],
       "type": "object"
-    }
+    },
+    "visibility": "model",
+    "product": "email",
+    "oauth_scope": "wrnexus.connect"
   },
   {
     "name": "get_whatsapp_activity",
@@ -1137,7 +1233,10 @@
         "context_id"
       ],
       "type": "object"
-    }
+    },
+    "visibility": "model",
+    "product": "whatsapp",
+    "oauth_scope": "wrnexus.connect"
   },
   {
     "name": "list_workflow_connections",
@@ -1175,7 +1274,10 @@
     "outputSchema": {
       "additionalProperties": true,
       "type": "object"
-    }
+    },
+    "visibility": "model",
+    "product": "projects",
+    "oauth_scope": "wrnexus.connect"
   },
   {
     "name": "list_projects",
@@ -1205,7 +1307,10 @@
         "context_id"
       ],
       "type": "object"
-    }
+    },
+    "visibility": "model",
+    "product": "projects",
+    "oauth_scope": "wrnexus.connect"
   },
   {
     "name": "list_automation_approvals",
@@ -1235,7 +1340,10 @@
         "context_id"
       ],
       "type": "object"
-    }
+    },
+    "visibility": "model",
+    "product": "workspace",
+    "oauth_scope": "wrnexus.connect"
   },
   {
     "name": "list_workflow_runs",
@@ -1265,7 +1373,10 @@
         "context_id"
       ],
       "type": "object"
-    }
+    },
+    "visibility": "model",
+    "product": "workflow",
+    "oauth_scope": "wrnexus.connect"
   },
   {
     "name": "get_webhook_delivery",
@@ -1301,7 +1412,10 @@
     "outputSchema": {
       "additionalProperties": true,
       "type": "object"
-    }
+    },
+    "visibility": "model",
+    "product": "webhooks",
+    "oauth_scope": "wrnexus.connect"
   },
   {
     "name": "list_webhook_deliveries",
@@ -1356,7 +1470,10 @@
         "context_id"
       ],
       "type": "object"
-    }
+    },
+    "visibility": "model",
+    "product": "webhooks",
+    "oauth_scope": "wrnexus.connect"
   },
   {
     "name": "list_bot_conversations",
@@ -1386,7 +1503,10 @@
         "context_id"
       ],
       "type": "object"
-    }
+    },
+    "visibility": "model",
+    "product": "bots",
+    "oauth_scope": "wrnexus.connect"
   },
   {
     "name": "request_sms_template_registration",
@@ -1459,7 +1579,10 @@
     "outputSchema": {
       "additionalProperties": true,
       "type": "object"
-    }
+    },
+    "visibility": "model",
+    "product": "sms",
+    "oauth_scope": "wrnexus.connect"
   },
   {
     "name": "create_sms_template",
@@ -1516,7 +1639,10 @@
     "outputSchema": {
       "additionalProperties": true,
       "type": "object"
-    }
+    },
+    "visibility": "model",
+    "product": "sms",
+    "oauth_scope": "wrnexus.connect"
   },
   {
     "name": "create_email_template",
@@ -1569,7 +1695,10 @@
     "outputSchema": {
       "additionalProperties": true,
       "type": "object"
-    }
+    },
+    "visibility": "model",
+    "product": "email",
+    "oauth_scope": "wrnexus.connect"
   },
   {
     "name": "create_whatsapp_template",
@@ -1666,7 +1795,10 @@
     "outputSchema": {
       "additionalProperties": true,
       "type": "object"
-    }
+    },
+    "visibility": "model",
+    "product": "whatsapp",
+    "oauth_scope": "wrnexus.connect"
   },
   {
     "name": "create_notification_template",
@@ -1715,7 +1847,10 @@
     "outputSchema": {
       "additionalProperties": true,
       "type": "object"
-    }
+    },
+    "visibility": "model",
+    "product": "notifications",
+    "oauth_scope": "wrnexus.connect"
   },
   {
     "name": "create_bot",
@@ -1793,7 +1928,10 @@
     "outputSchema": {
       "additionalProperties": true,
       "type": "object"
-    }
+    },
+    "visibility": "model",
+    "product": "bots",
+    "oauth_scope": "wrnexus.connect"
   },
   {
     "name": "update_bot",
@@ -1871,7 +2009,10 @@
     "outputSchema": {
       "additionalProperties": true,
       "type": "object"
-    }
+    },
+    "visibility": "model",
+    "product": "bots",
+    "oauth_scope": "wrnexus.connect"
   },
   {
     "name": "publish_bot",
@@ -1949,7 +2090,10 @@
     "outputSchema": {
       "additionalProperties": true,
       "type": "object"
-    }
+    },
+    "visibility": "model",
+    "product": "bots",
+    "oauth_scope": "wrnexus.connect"
   },
   {
     "name": "run_workflow",
@@ -2027,7 +2171,10 @@
     "outputSchema": {
       "additionalProperties": true,
       "type": "object"
-    }
+    },
+    "visibility": "model",
+    "product": "workflow",
+    "oauth_scope": "wrnexus.connect"
   },
   {
     "name": "update_workflow",
@@ -2105,7 +2252,10 @@
     "outputSchema": {
       "additionalProperties": true,
       "type": "object"
-    }
+    },
+    "visibility": "model",
+    "product": "workflow",
+    "oauth_scope": "wrnexus.connect"
   },
   {
     "name": "publish_workflow",
@@ -2183,7 +2333,10 @@
     "outputSchema": {
       "additionalProperties": true,
       "type": "object"
-    }
+    },
+    "visibility": "model",
+    "product": "workflow",
+    "oauth_scope": "wrnexus.connect"
   },
   {
     "name": "resume_bot",
@@ -2261,7 +2414,10 @@
     "outputSchema": {
       "additionalProperties": true,
       "type": "object"
-    }
+    },
+    "visibility": "model",
+    "product": "bots",
+    "oauth_scope": "wrnexus.connect"
   },
   {
     "name": "pause_bot",
@@ -2339,7 +2495,10 @@
     "outputSchema": {
       "additionalProperties": true,
       "type": "object"
-    }
+    },
+    "visibility": "model",
+    "product": "bots",
+    "oauth_scope": "wrnexus.connect"
   },
   {
     "name": "create_workflow",
@@ -2417,7 +2576,10 @@
     "outputSchema": {
       "additionalProperties": true,
       "type": "object"
-    }
+    },
+    "visibility": "model",
+    "product": "workflow",
+    "oauth_scope": "wrnexus.connect"
   },
   {
     "name": "pause_workflow",
@@ -2495,7 +2657,10 @@
     "outputSchema": {
       "additionalProperties": true,
       "type": "object"
-    }
+    },
+    "visibility": "model",
+    "product": "workflow",
+    "oauth_scope": "wrnexus.connect"
   },
   {
     "name": "create_webhook",
@@ -2573,7 +2738,10 @@
     "outputSchema": {
       "additionalProperties": true,
       "type": "object"
-    }
+    },
+    "visibility": "model",
+    "product": "webhooks",
+    "oauth_scope": "wrnexus.connect"
   },
   {
     "name": "update_webhook",
@@ -2651,7 +2819,10 @@
     "outputSchema": {
       "additionalProperties": true,
       "type": "object"
-    }
+    },
+    "visibility": "model",
+    "product": "webhooks",
+    "oauth_scope": "wrnexus.connect"
   },
   {
     "name": "list_webhook_events",
@@ -2688,7 +2859,10 @@
     "outputSchema": {
       "additionalProperties": true,
       "type": "object"
-    }
+    },
+    "visibility": "model",
+    "product": "projects",
+    "oauth_scope": "wrnexus.connect"
   },
   {
     "name": "enable_webhook",
@@ -2766,7 +2940,10 @@
     "outputSchema": {
       "additionalProperties": true,
       "type": "object"
-    }
+    },
+    "visibility": "model",
+    "product": "webhooks",
+    "oauth_scope": "wrnexus.connect"
   },
   {
     "name": "disable_webhook",
@@ -2844,7 +3021,10 @@
     "outputSchema": {
       "additionalProperties": true,
       "type": "object"
-    }
+    },
+    "visibility": "model",
+    "product": "webhooks",
+    "oauth_scope": "wrnexus.connect"
   },
   {
     "name": "send_webmail",
@@ -2925,7 +3105,10 @@
     "outputSchema": {
       "additionalProperties": true,
       "type": "object"
-    }
+    },
+    "visibility": "model",
+    "product": "webmail",
+    "oauth_scope": "wrnexus.connect"
   },
   {
     "name": "send_whatsapp",
@@ -2987,7 +3170,10 @@
     "outputSchema": {
       "additionalProperties": true,
       "type": "object"
-    }
+    },
+    "visibility": "model",
+    "product": "whatsapp",
+    "oauth_scope": "wrnexus.connect"
   },
   {
     "name": "list_template_approvals",
@@ -3028,7 +3214,10 @@
     "outputSchema": {
       "additionalProperties": true,
       "type": "object"
-    }
+    },
+    "visibility": "model",
+    "product": "workspace",
+    "oauth_scope": "wrnexus.connect"
   },
   {
     "name": "renew_template_approval",
@@ -3069,7 +3258,10 @@
     "outputSchema": {
       "additionalProperties": true,
       "type": "object"
-    }
+    },
+    "visibility": "model",
+    "product": "workspace",
+    "oauth_scope": "wrnexus.connect"
   },
   {
     "name": "validate_whatsapp_template",
@@ -3162,7 +3354,10 @@
     "outputSchema": {
       "additionalProperties": true,
       "type": "object"
-    }
+    },
+    "visibility": "model",
+    "product": "whatsapp",
+    "oauth_scope": "wrnexus.connect"
   },
   {
     "name": "preview_whatsapp_template",
@@ -3255,7 +3450,10 @@
     "outputSchema": {
       "additionalProperties": true,
       "type": "object"
-    }
+    },
+    "visibility": "model",
+    "product": "whatsapp",
+    "oauth_scope": "wrnexus.connect"
   },
   {
     "name": "validate_sms_template",
@@ -3348,7 +3546,10 @@
     "outputSchema": {
       "additionalProperties": true,
       "type": "object"
-    }
+    },
+    "visibility": "model",
+    "product": "sms",
+    "oauth_scope": "wrnexus.connect"
   },
   {
     "name": "preview_sms_template",
@@ -3441,7 +3642,10 @@
     "outputSchema": {
       "additionalProperties": true,
       "type": "object"
-    }
+    },
+    "visibility": "model",
+    "product": "sms",
+    "oauth_scope": "wrnexus.connect"
   },
   {
     "name": "update_whatsapp_template",
@@ -3549,7 +3753,10 @@
     "outputSchema": {
       "additionalProperties": true,
       "type": "object"
-    }
+    },
+    "visibility": "model",
+    "product": "whatsapp",
+    "oauth_scope": "wrnexus.connect"
   },
   {
     "name": "create_whatsapp_template_draft",
@@ -3646,7 +3853,10 @@
     "outputSchema": {
       "additionalProperties": true,
       "type": "object"
-    }
+    },
+    "visibility": "model",
+    "product": "whatsapp",
+    "oauth_scope": "wrnexus.connect"
   },
   {
     "name": "refresh_whatsapp_template_status",
@@ -3685,7 +3895,10 @@
     "outputSchema": {
       "additionalProperties": true,
       "type": "object"
-    }
+    },
+    "visibility": "model",
+    "product": "whatsapp",
+    "oauth_scope": "wrnexus.connect"
   },
   {
     "name": "batch_refresh_whatsapp_template_status",
@@ -3739,7 +3952,10 @@
     "outputSchema": {
       "additionalProperties": true,
       "type": "object"
-    }
+    },
+    "visibility": "model",
+    "product": "whatsapp",
+    "oauth_scope": "wrnexus.connect"
   },
   {
     "name": "batch_create_whatsapp_templates",
@@ -3851,7 +4067,10 @@
     "outputSchema": {
       "additionalProperties": true,
       "type": "object"
-    }
+    },
+    "visibility": "model",
+    "product": "whatsapp",
+    "oauth_scope": "wrnexus.connect"
   },
   {
     "name": "batch_submit_whatsapp_templates",
@@ -3929,7 +4148,10 @@
     "outputSchema": {
       "additionalProperties": true,
       "type": "object"
-    }
+    },
+    "visibility": "model",
+    "product": "whatsapp",
+    "oauth_scope": "wrnexus.connect"
   },
   {
     "name": "batch_validate_whatsapp_templates",
@@ -4037,7 +4259,10 @@
     "outputSchema": {
       "additionalProperties": true,
       "type": "object"
-    }
+    },
+    "visibility": "model",
+    "product": "whatsapp",
+    "oauth_scope": "wrnexus.connect"
   },
   {
     "name": "request_whatsapp_draft_archive",
@@ -4085,7 +4310,10 @@
     "outputSchema": {
       "additionalProperties": true,
       "type": "object"
-    }
+    },
+    "visibility": "model",
+    "product": "whatsapp",
+    "oauth_scope": "wrnexus.connect"
   },
   {
     "name": "restore_whatsapp_template",
@@ -4133,7 +4361,10 @@
     "outputSchema": {
       "additionalProperties": true,
       "type": "object"
-    }
+    },
+    "visibility": "model",
+    "product": "whatsapp",
+    "oauth_scope": "wrnexus.connect"
   },
   {
     "name": "duplicate_whatsapp_template",
@@ -4181,7 +4412,10 @@
     "outputSchema": {
       "additionalProperties": true,
       "type": "object"
-    }
+    },
+    "visibility": "model",
+    "product": "whatsapp",
+    "oauth_scope": "wrnexus.connect"
   },
   {
     "name": "resubmit_whatsapp_template",
@@ -4248,7 +4482,10 @@
     "outputSchema": {
       "additionalProperties": true,
       "type": "object"
-    }
+    },
+    "visibility": "model",
+    "product": "whatsapp",
+    "oauth_scope": "wrnexus.connect"
   },
   {
     "name": "submit_whatsapp_template",
@@ -4311,7 +4548,10 @@
     "outputSchema": {
       "additionalProperties": true,
       "type": "object"
-    }
+    },
+    "visibility": "model",
+    "product": "whatsapp",
+    "oauth_scope": "wrnexus.connect"
   },
   {
     "name": "sync_whatsapp_templates",
@@ -4350,7 +4590,10 @@
     "outputSchema": {
       "additionalProperties": true,
       "type": "object"
-    }
+    },
+    "visibility": "model",
+    "product": "whatsapp",
+    "oauth_scope": "wrnexus.connect"
   },
   {
     "name": "list_whatsapp_template_catalog",
@@ -4409,7 +4652,10 @@
     "outputSchema": {
       "additionalProperties": true,
       "type": "object"
-    }
+    },
+    "visibility": "model",
+    "product": "whatsapp",
+    "oauth_scope": "wrnexus.connect"
   },
   {
     "name": "get_whatsapp_template",
@@ -4468,7 +4714,10 @@
     "outputSchema": {
       "additionalProperties": true,
       "type": "object"
-    }
+    },
+    "visibility": "model",
+    "product": "whatsapp",
+    "oauth_scope": "wrnexus.connect"
   },
   {
     "name": "get_whatsapp_template_status",
@@ -4527,7 +4776,10 @@
     "outputSchema": {
       "additionalProperties": true,
       "type": "object"
-    }
+    },
+    "visibility": "model",
+    "product": "whatsapp",
+    "oauth_scope": "wrnexus.connect"
   },
   {
     "name": "get_whatsapp_template_variables",
@@ -4586,7 +4838,10 @@
     "outputSchema": {
       "additionalProperties": true,
       "type": "object"
-    }
+    },
+    "visibility": "model",
+    "product": "whatsapp",
+    "oauth_scope": "wrnexus.connect"
   },
   {
     "name": "list_whatsapp_template_rejections",
@@ -4645,7 +4900,10 @@
     "outputSchema": {
       "additionalProperties": true,
       "type": "object"
-    }
+    },
+    "visibility": "model",
+    "product": "whatsapp",
+    "oauth_scope": "wrnexus.connect"
   },
   {
     "name": "list_sms_senders",
@@ -4704,7 +4962,10 @@
     "outputSchema": {
       "additionalProperties": true,
       "type": "object"
-    }
+    },
+    "visibility": "model",
+    "product": "sms",
+    "oauth_scope": "wrnexus.connect"
   },
   {
     "name": "get_sms_sender",
@@ -4763,7 +5024,10 @@
     "outputSchema": {
       "additionalProperties": true,
       "type": "object"
-    }
+    },
+    "visibility": "model",
+    "product": "sms",
+    "oauth_scope": "wrnexus.connect"
   },
   {
     "name": "get_sms_template",
@@ -4822,7 +5086,10 @@
     "outputSchema": {
       "additionalProperties": true,
       "type": "object"
-    }
+    },
+    "visibility": "model",
+    "product": "sms",
+    "oauth_scope": "wrnexus.connect"
   },
   {
     "name": "get_sms_template_variables",
@@ -4881,7 +5148,10 @@
     "outputSchema": {
       "additionalProperties": true,
       "type": "object"
-    }
+    },
+    "visibility": "model",
+    "product": "sms",
+    "oauth_scope": "wrnexus.connect"
   },
   {
     "name": "list_sms_template_requests",
@@ -4940,7 +5210,10 @@
     "outputSchema": {
       "additionalProperties": true,
       "type": "object"
-    }
+    },
+    "visibility": "model",
+    "product": "sms",
+    "oauth_scope": "wrnexus.connect"
   },
   {
     "name": "get_sms_template_request_status",
@@ -4999,7 +5272,10 @@
     "outputSchema": {
       "additionalProperties": true,
       "type": "object"
-    }
+    },
+    "visibility": "model",
+    "product": "sms",
+    "oauth_scope": "wrnexus.connect"
   },
   {
     "name": "list_sms_template_rejections",
@@ -5058,11 +5334,14 @@
     "outputSchema": {
       "additionalProperties": true,
       "type": "object"
-    }
+    },
+    "visibility": "model",
+    "product": "sms",
+    "oauth_scope": "wrnexus.connect"
   },
   {
     "name": "list_whatsapp_templates",
-    "description": "Read sender delivery prerequisites and compatible text options. An audience selects campaign checks. Use list_whatsapp_template_catalog for all template formats and states.",
+    "description": "Read sender delivery prerequisites and compatible text options. An audience selects campaign checks. Authentication and other unsupported send formats are excluded. Use list_whatsapp_template_catalog with state all for all formats and states.",
     "input": "context_id, sender_id",
     "title": "List WhatsApp templates",
     "annotations": {
@@ -5097,7 +5376,10 @@
     "outputSchema": {
       "additionalProperties": true,
       "type": "object"
-    }
+    },
+    "visibility": "model",
+    "product": "whatsapp",
+    "oauth_scope": "wrnexus.connect"
   },
   {
     "name": "send_email_campaign",
@@ -5171,7 +5453,10 @@
     "outputSchema": {
       "additionalProperties": true,
       "type": "object"
-    }
+    },
+    "visibility": "model",
+    "product": "email",
+    "oauth_scope": "wrnexus.connect"
   },
   {
     "name": "send_email",
@@ -5244,7 +5529,10 @@
     "outputSchema": {
       "additionalProperties": true,
       "type": "object"
-    }
+    },
+    "visibility": "model",
+    "product": "email",
+    "oauth_scope": "wrnexus.connect"
   },
   {
     "name": "list_bots",
@@ -5274,7 +5562,10 @@
         "context_id"
       ],
       "type": "object"
-    }
+    },
+    "visibility": "model",
+    "product": "bots",
+    "oauth_scope": "wrnexus.connect"
   },
   {
     "name": "list_workflows",
@@ -5304,7 +5595,10 @@
         "context_id"
       ],
       "type": "object"
-    }
+    },
+    "visibility": "model",
+    "product": "workflow",
+    "oauth_scope": "wrnexus.connect"
   },
   {
     "name": "list_webhooks",
@@ -5334,7 +5628,10 @@
         "context_id"
       ],
       "type": "object"
-    }
+    },
+    "visibility": "model",
+    "product": "webhooks",
+    "oauth_scope": "wrnexus.connect"
   },
   {
     "name": "list_email_options",
@@ -5364,7 +5661,10 @@
         "context_id"
       ],
       "type": "object"
-    }
+    },
+    "visibility": "model",
+    "product": "email",
+    "oauth_scope": "wrnexus.connect"
   },
   {
     "name": "list_mailboxes",
@@ -5394,7 +5694,10 @@
         "context_id"
       ],
       "type": "object"
-    }
+    },
+    "visibility": "model",
+    "product": "webmail",
+    "oauth_scope": "wrnexus.connect"
   },
   {
     "name": "list_mail_folders",
@@ -5507,7 +5810,10 @@
     "outputSchema": {
       "additionalProperties": true,
       "type": "object"
-    }
+    },
+    "visibility": "model",
+    "product": "webmail",
+    "oauth_scope": "wrnexus.connect"
   },
   {
     "name": "search_mail",
@@ -5597,7 +5903,10 @@
     "outputSchema": {
       "additionalProperties": true,
       "type": "object"
-    }
+    },
+    "visibility": "model",
+    "product": "webmail",
+    "oauth_scope": "wrnexus.connect"
   },
   {
     "name": "read_mail_attachment",
@@ -5710,7 +6019,10 @@
     "outputSchema": {
       "additionalProperties": true,
       "type": "object"
-    }
+    },
+    "visibility": "model",
+    "product": "webmail",
+    "oauth_scope": "wrnexus.connect"
   },
   {
     "name": "read_mail",
@@ -5823,7 +6135,10 @@
     "outputSchema": {
       "additionalProperties": true,
       "type": "object"
-    }
+    },
+    "visibility": "model",
+    "product": "webmail",
+    "oauth_scope": "wrnexus.connect"
   },
   {
     "name": "preview_contact_updates",
@@ -5937,7 +6252,10 @@
     "outputSchema": {
       "additionalProperties": true,
       "type": "object"
-    }
+    },
+    "visibility": "model",
+    "product": "contacts",
+    "oauth_scope": "wrnexus.connect"
   },
   {
     "name": "apply_contact_updates",
@@ -6051,7 +6369,10 @@
     "outputSchema": {
       "additionalProperties": true,
       "type": "object"
-    }
+    },
+    "visibility": "model",
+    "product": "contacts",
+    "oauth_scope": "wrnexus.connect"
   },
   {
     "name": "preview_contact_import",
@@ -6165,7 +6486,10 @@
     "outputSchema": {
       "additionalProperties": true,
       "type": "object"
-    }
+    },
+    "visibility": "model",
+    "product": "contacts",
+    "oauth_scope": "wrnexus.connect"
   },
   {
     "name": "get_contact_import",
@@ -6279,7 +6603,10 @@
     "outputSchema": {
       "additionalProperties": true,
       "type": "object"
-    }
+    },
+    "visibility": "model",
+    "product": "contacts",
+    "oauth_scope": "wrnexus.connect"
   },
   {
     "name": "apply_contact_import",
@@ -6393,7 +6720,10 @@
     "outputSchema": {
       "additionalProperties": true,
       "type": "object"
-    }
+    },
+    "visibility": "model",
+    "product": "contacts",
+    "oauth_scope": "wrnexus.connect"
   },
   {
     "name": "search_contacts",
@@ -6506,7 +6836,10 @@
     "outputSchema": {
       "additionalProperties": true,
       "type": "object"
-    }
+    },
+    "visibility": "model",
+    "product": "contacts",
+    "oauth_scope": "wrnexus.connect"
   },
   {
     "name": "get_contact",
@@ -6619,7 +6952,10 @@
     "outputSchema": {
       "additionalProperties": true,
       "type": "object"
-    }
+    },
+    "visibility": "model",
+    "product": "contacts",
+    "oauth_scope": "wrnexus.connect"
   },
   {
     "name": "create_contact",
@@ -6733,7 +7069,10 @@
     "outputSchema": {
       "additionalProperties": true,
       "type": "object"
-    }
+    },
+    "visibility": "model",
+    "product": "contacts",
+    "oauth_scope": "wrnexus.connect"
   },
   {
     "name": "update_contact",
@@ -6847,7 +7186,10 @@
     "outputSchema": {
       "additionalProperties": true,
       "type": "object"
-    }
+    },
+    "visibility": "model",
+    "product": "contacts",
+    "oauth_scope": "wrnexus.connect"
   },
   {
     "name": "send_sms",
@@ -6906,7 +7248,10 @@
     "outputSchema": {
       "additionalProperties": true,
       "type": "object"
-    }
+    },
+    "visibility": "model",
+    "product": "sms",
+    "oauth_scope": "wrnexus.connect"
   },
   {
     "name": "estimate_sms_cost",
@@ -6965,7 +7310,10 @@
     "outputSchema": {
       "additionalProperties": true,
       "type": "object"
-    }
+    },
+    "visibility": "model",
+    "product": "sms",
+    "oauth_scope": "wrnexus.connect"
   },
   {
     "name": "approve_change",
@@ -7009,7 +7357,10 @@
     "outputSchema": {
       "additionalProperties": true,
       "type": "object"
-    }
+    },
+    "visibility": "model",
+    "product": "workspace",
+    "oauth_scope": "wrnexus.connect"
   },
   {
     "name": "approve_send",
@@ -7045,7 +7396,10 @@
     "outputSchema": {
       "additionalProperties": true,
       "type": "object"
-    }
+    },
+    "visibility": "model",
+    "product": "workspace",
+    "oauth_scope": "wrnexus.connect"
   },
   {
     "name": "confirm_send_widget",
@@ -7085,7 +7439,10 @@
     "outputSchema": {
       "additionalProperties": true,
       "type": "object"
-    }
+    },
+    "visibility": "app",
+    "product": "workspace",
+    "oauth_scope": "wrnexus.connect"
   },
   {
     "name": "withdraw_approval",
@@ -7121,7 +7478,10 @@
     "outputSchema": {
       "additionalProperties": true,
       "type": "object"
-    }
+    },
+    "visibility": "model",
+    "product": "workspace",
+    "oauth_scope": "wrnexus.connect"
   },
   {
     "name": "recover_approval",
@@ -7157,7 +7517,10 @@
     "outputSchema": {
       "additionalProperties": true,
       "type": "object"
-    }
+    },
+    "visibility": "model",
+    "product": "workspace",
+    "oauth_scope": "wrnexus.connect"
   },
   {
     "name": "get_approval_status",
@@ -7189,7 +7552,10 @@
     "outputSchema": {
       "additionalProperties": true,
       "type": "object"
-    }
+    },
+    "visibility": "model",
+    "product": "workspace",
+    "oauth_scope": "wrnexus.connect"
   },
   {
     "name": "get_merchant_payment_summary",
@@ -7219,7 +7585,10 @@
         "context_id"
       ],
       "type": "object"
-    }
+    },
+    "visibility": "model",
+    "product": "payments",
+    "oauth_scope": "wrnexus.connect"
   },
   {
     "name": "get_balance",
@@ -7249,7 +7618,10 @@
         "context_id"
       ],
       "type": "object"
-    }
+    },
+    "visibility": "model",
+    "product": "billing",
+    "oauth_scope": "wrnexus.connect"
   },
   {
     "name": "list_sms_templates",
@@ -7279,7 +7651,10 @@
         "context_id"
       ],
       "type": "object"
-    }
+    },
+    "visibility": "model",
+    "product": "sms",
+    "oauth_scope": "wrnexus.connect"
   },
   {
     "name": "list_sms_campaigns",
@@ -7309,7 +7684,10 @@
         "context_id"
       ],
       "type": "object"
-    }
+    },
+    "visibility": "model",
+    "product": "sms",
+    "oauth_scope": "wrnexus.connect"
   },
   {
     "name": "list_whatsapp_senders",
@@ -7339,7 +7717,10 @@
         "context_id"
       ],
       "type": "object"
-    }
+    },
+    "visibility": "model",
+    "product": "whatsapp",
+    "oauth_scope": "wrnexus.connect"
   },
   {
     "name": "get_current_user",
@@ -7359,7 +7740,10 @@
       "additionalProperties": false,
       "properties": {},
       "type": "object"
-    }
+    },
+    "visibility": "model",
+    "product": "workspace",
+    "oauth_scope": "wrnexus.connect"
   },
   {
     "name": "list_organizations",
@@ -7379,7 +7763,10 @@
       "additionalProperties": false,
       "properties": {},
       "type": "object"
-    }
+    },
+    "visibility": "model",
+    "product": "workspace",
+    "oauth_scope": "wrnexus.connect"
   },
   {
     "name": "list_workspaces",
@@ -7399,7 +7786,10 @@
       "additionalProperties": false,
       "properties": {},
       "type": "object"
-    }
+    },
+    "visibility": "model",
+    "product": "workspace",
+    "oauth_scope": "wrnexus.connect"
   },
   {
     "name": "select_workspace",
@@ -7429,7 +7819,10 @@
         "workspace_id"
       ],
       "type": "object"
-    }
+    },
+    "visibility": "model",
+    "product": "workspace",
+    "oauth_scope": "wrnexus.connect"
   },
   {
     "name": "get_workspace_context",
@@ -7459,7 +7852,10 @@
         "context_id"
       ],
       "type": "object"
-    }
+    },
+    "visibility": "model",
+    "product": "workspace",
+    "oauth_scope": "wrnexus.connect"
   },
   {
     "name": "get_mcp_capabilities",
@@ -7479,9 +7875,19 @@
     "inputSchema": {
       "additionalProperties": false,
       "properties": {
+        "client_tools": {
+          "description": "Optional comma-separated model-visible tool names, without server prefixes. Omit if unknown.",
+          "maxLength": 32768,
+          "type": "string"
+        },
         "context_id": {
           "maxLength": 128,
           "minLength": 1,
+          "type": "string"
+        },
+        "plugin_version": {
+          "description": "Optional installed package version observed by the host.",
+          "maxLength": 40,
           "type": "string"
         }
       },
@@ -7497,7 +7903,10 @@
         "server_version"
       ],
       "type": "object"
-    }
+    },
+    "visibility": "model",
+    "product": "workspace",
+    "oauth_scope": "wrnexus.connect"
   },
   {
     "name": "create_sms_template_draft",
@@ -7571,7 +7980,10 @@
     "outputSchema": {
       "additionalProperties": true,
       "type": "object"
-    }
+    },
+    "visibility": "model",
+    "product": "sms",
+    "oauth_scope": "wrnexus.connect"
   },
   {
     "name": "update_sms_template_draft",
@@ -7653,7 +8065,10 @@
     "outputSchema": {
       "additionalProperties": true,
       "type": "object"
-    }
+    },
+    "visibility": "model",
+    "product": "sms",
+    "oauth_scope": "wrnexus.connect"
   },
   {
     "name": "withdraw_sms_template_request",
@@ -7698,7 +8113,10 @@
     "outputSchema": {
       "additionalProperties": true,
       "type": "object"
-    }
+    },
+    "visibility": "model",
+    "product": "sms",
+    "oauth_scope": "wrnexus.connect"
   },
   {
     "name": "update_sms_template_request",
@@ -7781,7 +8199,10 @@
     "outputSchema": {
       "additionalProperties": true,
       "type": "object"
-    }
+    },
+    "visibility": "model",
+    "product": "sms",
+    "oauth_scope": "wrnexus.connect"
   },
   {
     "name": "resubmit_sms_template_request",
@@ -7864,7 +8285,10 @@
     "outputSchema": {
       "additionalProperties": true,
       "type": "object"
-    }
+    },
+    "visibility": "model",
+    "product": "sms",
+    "oauth_scope": "wrnexus.connect"
   },
   {
     "name": "list_sms_template_drafts",
@@ -7923,7 +8347,10 @@
     "outputSchema": {
       "additionalProperties": true,
       "type": "object"
-    }
+    },
+    "visibility": "model",
+    "product": "sms",
+    "oauth_scope": "wrnexus.connect"
   },
   {
     "name": "register_existing_sms_template",
@@ -7980,7 +8407,10 @@
     "outputSchema": {
       "additionalProperties": true,
       "type": "object"
-    }
+    },
+    "visibility": "model",
+    "product": "sms",
+    "oauth_scope": "wrnexus.connect"
   },
   {
     "name": "import_sms_templates",
@@ -8052,7 +8482,10 @@
     "outputSchema": {
       "additionalProperties": true,
       "type": "object"
-    }
+    },
+    "visibility": "model",
+    "product": "sms",
+    "oauth_scope": "wrnexus.connect"
   },
   {
     "name": "sync_sms_templates",
@@ -8111,7 +8544,10 @@
     "outputSchema": {
       "additionalProperties": true,
       "type": "object"
-    }
+    },
+    "visibility": "model",
+    "product": "sms",
+    "oauth_scope": "wrnexus.connect"
   },
   {
     "name": "request_whatsapp_template_appeal",
@@ -8170,7 +8606,10 @@
     "outputSchema": {
       "additionalProperties": true,
       "type": "object"
-    }
+    },
+    "visibility": "model",
+    "product": "whatsapp",
+    "oauth_scope": "wrnexus.connect"
   },
   {
     "name": "request_whatsapp_category_review",
@@ -8229,7 +8668,10 @@
     "outputSchema": {
       "additionalProperties": true,
       "type": "object"
-    }
+    },
+    "visibility": "model",
+    "product": "whatsapp",
+    "oauth_scope": "wrnexus.connect"
   },
   {
     "name": "list_sms_template_catalog",
@@ -8288,7 +8730,10 @@
     "outputSchema": {
       "additionalProperties": true,
       "type": "object"
-    }
+    },
+    "visibility": "model",
+    "product": "sms",
+    "oauth_scope": "wrnexus.connect"
   },
   {
     "name": "get_sms_template_rejection_reason",
@@ -8347,7 +8792,10 @@
     "outputSchema": {
       "additionalProperties": true,
       "type": "object"
-    }
+    },
+    "visibility": "model",
+    "product": "sms",
+    "oauth_scope": "wrnexus.connect"
   },
   {
     "name": "get_whatsapp_sender",
@@ -8406,7 +8854,10 @@
     "outputSchema": {
       "additionalProperties": true,
       "type": "object"
-    }
+    },
+    "visibility": "model",
+    "product": "whatsapp",
+    "oauth_scope": "wrnexus.connect"
   },
   {
     "name": "get_whatsapp_template_rejection_reason",
@@ -8465,7 +8916,10 @@
     "outputSchema": {
       "additionalProperties": true,
       "type": "object"
-    }
+    },
+    "visibility": "model",
+    "product": "whatsapp",
+    "oauth_scope": "wrnexus.connect"
   },
   {
     "name": "list_whatsapp_template_versions",
@@ -8524,7 +8978,10 @@
     "outputSchema": {
       "additionalProperties": true,
       "type": "object"
-    }
+    },
+    "visibility": "model",
+    "product": "whatsapp",
+    "oauth_scope": "wrnexus.connect"
   },
   {
     "name": "get_workspace_permissions",
@@ -8544,9 +9001,19 @@
     "inputSchema": {
       "additionalProperties": false,
       "properties": {
+        "client_tools": {
+          "description": "Optional comma-separated model-visible tool names, without server prefixes. Omit if unknown.",
+          "maxLength": 32768,
+          "type": "string"
+        },
         "context_id": {
           "maxLength": 128,
           "minLength": 1,
+          "type": "string"
+        },
+        "plugin_version": {
+          "description": "Optional installed package version observed by the host.",
+          "maxLength": 40,
           "type": "string"
         }
       },
@@ -8554,7 +9021,10 @@
         "context_id"
       ],
       "type": "object"
-    }
+    },
+    "visibility": "model",
+    "product": "workspace",
+    "oauth_scope": "wrnexus.connect"
   },
   {
     "name": "list_available_products",
@@ -8584,7 +9054,10 @@
         "context_id"
       ],
       "type": "object"
-    }
+    },
+    "visibility": "model",
+    "product": "workspace",
+    "oauth_scope": "wrnexus.connect"
   },
   {
     "name": "release_workspace_context",
@@ -8614,6 +9087,9 @@
         "context_id"
       ],
       "type": "object"
-    }
+    },
+    "visibility": "model",
+    "product": "workspace",
+    "oauth_scope": "wrnexus.connect"
   }
 ]
