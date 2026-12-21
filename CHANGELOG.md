@@ -1,3 +1,7 @@
+# 0.7.2 · Template compatibility
+
+Inspect copy-code OTP eligibility independently of campaigns. Review SMS variable constraints and registration evidence before mapping an event.
+
 # 0.7.1 · Tool discovery diagnostics
 
 Compare visible tools with workspace permissions and check the release inventory. Review actions remain private to the widget. Refresh the tool list after changing access.

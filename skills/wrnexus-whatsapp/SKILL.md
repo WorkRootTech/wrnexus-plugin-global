@@ -39,3 +39,5 @@ Use request_whatsapp_template_appeal and request_whatsapp_category_review for cu
 Test API keys send real messages to OTP-verified project testers only. In Project choose Testers below Webhooks, then Add tester. Never request a key or verification code in chat. The organization shares 50 WRNexus-funded deliveries per rolling 24 hours. Do not use a live MCP send to test a project key.
 
 Use list_whatsapp_template_catalog for approved, pending and rejected records even if live delivery is unavailable. Inspect list_whatsapp_templates readiness for the selected sender. Never treat a preflight as authorization to send.
+
+Use get_whatsapp_template_status for eligibility. Approved copy-code templates support one-off authentication only. Null delivery eligibility requires recipient and funding checks. Never use authentication templates for campaigns.

@@ -33,3 +33,5 @@ Use sync_sms_templates to compare saved registrations and approved Support recor
 Test API keys send real messages to OTP-verified project testers only. In Project choose Testers below Webhooks, then Add tester. Never request a key or verification code in chat. The organization shares 50 WRNexus-funded deliveries per rolling 24 hours. Do not use a live MCP send to test a project key.
 
 For a complete inventory call list_sms_template_catalog with state all and follow has_more by incrementing page. Separate record_type draft, request and template. Requested means Support received the request. Do not infer DLT approval or resubmit missing records.
+
+Check the reasons under compatibility on stored templates. A generic variable marker does not identify an OTP. Confirm the exact approved wording and variable order before reusing a registration.
