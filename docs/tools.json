@@ -1280,6 +1280,309 @@
     "oauth_scope": "wrnexus.connect"
   },
   {
+    "name": "list_verified_testers",
+    "description": "List or search masked tester profiles by project, search, channel, limit and offset. Includes pending and disabled contacts. Never ask for verification codes.",
+    "input": "context_id",
+    "title": "List verified testers",
+    "annotations": {
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": false,
+      "readOnlyHint": true
+    },
+    "permissions": [
+      "testers.read"
+    ],
+    "approval": false,
+    "inputSchema": {
+      "additionalProperties": false,
+      "properties": {
+        "channel": {
+          "maxLength": 128,
+          "minLength": 1,
+          "type": "string"
+        },
+        "context_id": {
+          "maxLength": 128,
+          "minLength": 1,
+          "type": "string"
+        },
+        "limit": {
+          "maxLength": 128,
+          "minLength": 1,
+          "type": "string"
+        },
+        "offset": {
+          "maxLength": 128,
+          "minLength": 1,
+          "type": "string"
+        },
+        "project": {
+          "maxLength": 128,
+          "minLength": 1,
+          "type": "string"
+        },
+        "search": {
+          "maxLength": 128,
+          "minLength": 1,
+          "type": "string"
+        }
+      },
+      "required": [
+        "context_id",
+        "project"
+      ],
+      "type": "object"
+    },
+    "visibility": "model",
+    "product": "testers",
+    "oauth_scope": "wrnexus.connect"
+  },
+  {
+    "name": "get_verified_tester",
+    "description": "Get masked verification, consent, access expiry and last dispatch by project and tester_id. Tester access alone does not guarantee provider readiness.",
+    "input": "context_id",
+    "title": "Get verified tester",
+    "annotations": {
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": false,
+      "readOnlyHint": true
+    },
+    "permissions": [
+      "testers.read"
+    ],
+    "approval": false,
+    "inputSchema": {
+      "additionalProperties": false,
+      "properties": {
+        "context_id": {
+          "maxLength": 128,
+          "minLength": 1,
+          "type": "string"
+        },
+        "project": {
+          "maxLength": 128,
+          "minLength": 1,
+          "type": "string"
+        },
+        "tester_id": {
+          "maxLength": 128,
+          "minLength": 1,
+          "type": "string"
+        }
+      },
+      "required": [
+        "context_id",
+        "project",
+        "tester_id"
+      ],
+      "type": "object"
+    },
+    "visibility": "model",
+    "product": "testers",
+    "oauth_scope": "wrnexus.connect"
+  },
+  {
+    "name": "get_tester_usage",
+    "description": "Read the shared rolling 24-hour tester allowance for the organization containing this project.",
+    "input": "context_id",
+    "title": "Get tester usage",
+    "annotations": {
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": false,
+      "readOnlyHint": true
+    },
+    "permissions": [
+      "testers.read"
+    ],
+    "approval": false,
+    "inputSchema": {
+      "additionalProperties": false,
+      "properties": {
+        "context_id": {
+          "maxLength": 128,
+          "minLength": 1,
+          "type": "string"
+        },
+        "project": {
+          "maxLength": 128,
+          "minLength": 1,
+          "type": "string"
+        }
+      },
+      "required": [
+        "context_id",
+        "project"
+      ],
+      "type": "object"
+    },
+    "visibility": "model",
+    "product": "testers",
+    "oauth_scope": "wrnexus.connect"
+  },
+  {
+    "name": "get_tester_delivery_history",
+    "description": "List dispatch references for one project and tester_id, optionally by channel, limit and offset. A claim is not proof of delivery.",
+    "input": "context_id",
+    "title": "Get tester delivery history",
+    "annotations": {
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": false,
+      "readOnlyHint": true
+    },
+    "permissions": [
+      "testers.delivery.read"
+    ],
+    "approval": false,
+    "inputSchema": {
+      "additionalProperties": false,
+      "properties": {
+        "channel": {
+          "maxLength": 128,
+          "minLength": 1,
+          "type": "string"
+        },
+        "context_id": {
+          "maxLength": 128,
+          "minLength": 1,
+          "type": "string"
+        },
+        "limit": {
+          "maxLength": 128,
+          "minLength": 1,
+          "type": "string"
+        },
+        "offset": {
+          "maxLength": 128,
+          "minLength": 1,
+          "type": "string"
+        },
+        "project": {
+          "maxLength": 128,
+          "minLength": 1,
+          "type": "string"
+        },
+        "tester_id": {
+          "maxLength": 128,
+          "minLength": 1,
+          "type": "string"
+        }
+      },
+      "required": [
+        "context_id",
+        "project",
+        "tester_id"
+      ],
+      "type": "object"
+    },
+    "visibility": "model",
+    "product": "testers",
+    "oauth_scope": "wrnexus.connect"
+  },
+  {
+    "name": "preview_tester_delivery",
+    "description": "Check tester access and quota for project, tester_id and channel. Optionally provide template UUID and sender (WhatsApp UUID or email domain) with channel read access. No send. Message validation still applies.",
+    "input": "context_id",
+    "title": "Preview tester delivery",
+    "annotations": {
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": false,
+      "readOnlyHint": true
+    },
+    "permissions": [
+      "testers.read"
+    ],
+    "approval": false,
+    "inputSchema": {
+      "additionalProperties": false,
+      "properties": {
+        "channel": {
+          "maxLength": 128,
+          "minLength": 1,
+          "type": "string"
+        },
+        "context_id": {
+          "maxLength": 128,
+          "minLength": 1,
+          "type": "string"
+        },
+        "project": {
+          "maxLength": 128,
+          "minLength": 1,
+          "type": "string"
+        },
+        "sender": {
+          "maxLength": 128,
+          "minLength": 1,
+          "type": "string"
+        },
+        "template": {
+          "maxLength": 128,
+          "minLength": 1,
+          "type": "string"
+        },
+        "tester_id": {
+          "maxLength": 128,
+          "minLength": 1,
+          "type": "string"
+        }
+      },
+      "required": [
+        "context_id",
+        "project",
+        "tester_id",
+        "channel"
+      ],
+      "type": "object"
+    },
+    "visibility": "model",
+    "product": "testers",
+    "oauth_scope": "wrnexus.connect"
+  },
+  {
+    "name": "get_tester_management_link",
+    "description": "Open the secure project tester page for owner or admin changes and OTP verification. Never collect codes in chat.",
+    "input": "context_id",
+    "title": "Get tester management link",
+    "annotations": {
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": false,
+      "readOnlyHint": true
+    },
+    "permissions": [
+      "testers.read"
+    ],
+    "approval": false,
+    "inputSchema": {
+      "additionalProperties": false,
+      "properties": {
+        "context_id": {
+          "maxLength": 128,
+          "minLength": 1,
+          "type": "string"
+        },
+        "project": {
+          "maxLength": 128,
+          "minLength": 1,
+          "type": "string"
+        }
+      },
+      "required": [
+        "context_id",
+        "project"
+      ],
+      "type": "object"
+    },
+    "visibility": "model",
+    "product": "testers",
+    "oauth_scope": "wrnexus.connect"
+  },
+  {
     "name": "list_projects",
     "description": "List organization project IDs available for workflow and webhook setup.",
     "input": "context_id",

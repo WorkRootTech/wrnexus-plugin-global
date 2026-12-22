@@ -1,5 +1,5 @@
 {
-  "version": "0.7.2",
+  "version": "0.8.0",
   "protocols": [
     "2026-07-28",
     "2025-11-25",
@@ -7,11 +7,11 @@
     "2025-03-26",
     "2024-11-05"
   ],
-  "registered_tool_count": 152,
+  "registered_tool_count": 158,
   "widget_only_tools": [
     "confirm_send_widget"
   ],
-  "inventory_sha256": "b642c63b7468dcf7f7d934a7d72c4bef1fd1fed2e6d120cc8df1cab7d660de45",
-  "schema_sha256": "7500ce69d595047a294620643bb694071e313c15408ef4bc99a354c027916434",
-  "registry_sha256": "b6d5aaafcef0f3b10c9782252d418b8e700c65247a22c34be7202e221b583795"
+  "inventory_sha256": "afb224a4652a7f2f65a18f7d98b6729251791b8c08a1825827da1c38fecd18eb",
+  "schema_sha256": "b19f5934e61d7e8d0ed1feefc59d2175849f485faaecd5fcb1b602874ce89210",
+  "registry_sha256": "5fd3aeb57130586772d946ff42c53083a93cc949e3d5dc68bc1955e91d07fe4e"
 }

@@ -1,3 +1,7 @@
+# 0.8.0 · Project testers
+
+Inspect masked tester profiles, usage and dispatches. Open Project to manage testers and enter codes.
+
 # 0.7.2 · Template compatibility
 
 Inspect copy-code OTP eligibility independently of campaigns. Review SMS variable constraints and registration evidence before mapping an event.
